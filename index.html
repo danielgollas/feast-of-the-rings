@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Feast of the Rings Builder</title>
+<meta name="description" content="Plan a vegan eat-along for the Lord of the Rings extended editions: pick how each dish is made and see cooking time, grocery cost and the finished guide.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{--ground:#f1efe3;--ground-2:#e4e1cf;--ink:#1c2a22;--ink-2:#4b5a50;--line:#c9c6b2;--ale:#a8651c;--ale-soft:#f0dfc0;--moss:#2f5a40;--moss-soft:#dbe6d8;--ember:#a53e26;--card:#faf8ef;--bar:#2a8a5a;--focus:#2f5a40}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--ground:#101a15;--ground-2:#1a2923;--ink:#eee6cf;--ink-2:#b4b09a;--line:#2f3d35;--ale:#dfa24a;--ale-soft:#33270f;--moss:#7fb894;--moss-soft:#1f3529;--ember:#e06a4c;--card:#152019;--bar:#2f9d6a;--focus:#dfa24a}}
+:root[data-theme="dark"]{--ground:#101a15;--ground-2:#1a2923;--ink:#eee6cf;--ink-2:#b4b09a;--line:#2f3d35;--ale:#dfa24a;--ale-soft:#33270f;--moss:#7fb894;--moss-soft:#1f3529;--ember:#e06a4c;--card:#152019;--bar:#2f9d6a;--focus:#dfa24a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:"Alegreya Sans",Georgia,"Segoe UI",sans-serif;font-size:16px;line-height:1.45;padding-inline:clamp(16px,3vw,40px);padding-block:0 80px}
+h1,h2,h3{font-family:"IM Fell English","Iowan Old Style",Georgia,serif;font-weight:400;margin:0;text-wrap:balance}
+.mono{font-family:"IBM Plex Mono",Menlo,monospace;font-variant-numeric:tabular-nums}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto}
+header{padding-block:28px 18px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px 28px;align-items:end;justify-content:space-between}
+h1{font-size:clamp(30px,4.6vw,46px);line-height:1}
+h1 em{color:var(--ale)}
+header p{margin:6px 0 0;color:var(--ink-2);max-width:58ch}
+.presets{display:flex;flex-wrap:wrap;gap:8px}
+.btn{background:var(--card);border:1px solid var(--line);padding:7px 13px;cursor:pointer;border-radius:3px;font-size:14px}
+.btn:hover{border-color:var(--ink-2)}
+.btn.primary{background:var(--moss);border-color:var(--moss);color:var(--ground)}
+.btn[disabled]{opacity:.5;cursor:default}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:32px;align-items:start;margin-top:22px}
+@media (max-width:920px){.layout{grid-template-columns:1fr}aside{position:static!important;order:-1}}
+aside{position:sticky;top:12px;display:grid;gap:14px}
+.panel{background:var(--card);border:1px solid var(--line);padding:14px 16px;display:grid;gap:10px}
+.panel h2{font-size:20px}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.big div{display:grid}
+.big b{font-family:"IBM Plex Mono",monospace;font-weight:500;font-size:24px;line-height:1.1}
+.big span,.lbl{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
+.sess{display:grid;gap:5px}
+.srow{display:grid;grid-template-columns:118px 1fr 58px;gap:8px;align-items:center;font-size:13.5px}
+.srow .track{height:10px;background:var(--ground-2);border-radius:3px;position:relative}
+.srow .fill{position:absolute;inset:0 auto 0 0;background:var(--bar);border-radius:3px;min-width:0}
+.srow .lim{position:absolute;top:-3px;bottom:-3px;width:0;border-left:2px dashed var(--ember)}
+.srow .v{text-align:right}
+.srow.zero{color:var(--ink-2)}
+.hint{font-size:12.5px;color:var(--ink-2);margin:0}
+.warn{font-size:13px;color:var(--ember);margin:0}
+.price{display:flex;align-items:center;gap:8px;font-size:13.5px}
+.price input{width:64px;padding:3px 6px;background:var(--ground);border:1px solid var(--line);border-radius:3px}
+.saverow{display:flex;gap:6px}
+.saverow input{flex:1;min-width:0;padding:6px 8px;background:var(--ground);border:1px solid var(--line);border-radius:3px}
+.saves{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.saves li{display:grid;grid-template-columns:1fr auto auto;gap:6px;align-items:center;font-size:14px;border-top:1px solid var(--line);padding-top:5px}
+.saves small{display:block;color:var(--ink-2);font-size:11.5px}
+.saves .btn{padding:3px 9px;font-size:12.5px}
+.meal{margin-bottom:26px}
+.mhead{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:end;border-bottom:2px solid var(--ink-2);padding-bottom:8px}
+.mhead .num{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ale)}
+.mhead h2{font-size:28px}
+.mhead img{width:132px;height:auto;display:block;border:1px solid var(--line)}
+.dish{display:grid;grid-template-columns:minmax(150px,1fr) minmax(0,2.4fr);gap:8px 18px;padding:12px 0;border-bottom:1px solid var(--line);align-items:start}
+@media (max-width:640px){.dish{grid-template-columns:1fr}.mhead img{width:96px}}
+.dish h3{font-family:"Alegreya Sans",sans-serif;font-weight:700;font-size:17px}
+.dish .now{font-size:13.5px;color:var(--ink-2);margin-top:2px}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opt{position:relative;flex:1 1 120px}
+.opt input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.opt label{display:grid;gap:1px;border:1px solid var(--line);background:var(--card);padding:7px 10px;border-radius:3px;cursor:pointer;height:100%}
+.opt label b{font-weight:700;font-size:14.5px}
+.opt label span{font-size:12.5px;color:var(--ink-2)}
+.opt input:checked+label{border-color:var(--moss);background:var(--moss-soft);box-shadow:inset 0 0 0 1px var(--moss)}
+.opt input:focus-visible+label{outline:2px solid var(--focus);outline-offset:2px}
+.cellar .opt{flex-basis:150px}
+#doc{margin-top:36px;border-top:3px double var(--ink-2);padding-top:26px}
+.dochead{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.dochead h2{font-size:32px}
+.dochead .acts{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:14px}
+.paper{background:var(--card);border:1px solid var(--line);padding:clamp(16px,3vw,34px);max-width:860px}
+.paper h3{font-size:25px;margin:26px 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px}
+.paper h3:first-child{margin-top:0}
+.paper h4{font-family:"Alegreya Sans",sans-serif;font-size:17px;margin:16px 0 4px}
+.paper p{margin:4px 0;max-width:68ch}
+.paper table{width:100%;border-collapse:collapse;font-size:14.5px}
+.paper th,.paper td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.paper th{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);font-weight:500}
+.paper td.t{white-space:nowrap;color:var(--ale);font-family:"IBM Plex Mono",monospace;font-size:13px}
+.paper td.n{text-align:right;font-family:"IBM Plex Mono",monospace;font-size:13px;white-space:nowrap}
+.paper ul,.paper ol{margin:4px 0;padding-left:20px;font-size:15px}
+.paper .note{font-size:13.5px;color:var(--ink-2);border-left:2px solid var(--ale);padding-left:9px;margin-top:4px}
+.paper .tablewrap{overflow-x:auto}
+.paper .pics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
+.paper .pics img{width:100%;height:auto;display:block}
+#tip{position:fixed;z-index:50;width:min(440px,calc(100vw - 24px));background:var(--card);color:var(--ink);border:1px solid var(--ink-2);box-shadow:0 8px 28px rgba(0,0,0,.22);padding:12px 16px 14px;font-size:14px;line-height:1.4;pointer-events:none;max-height:calc(100vh - 24px);overflow:hidden}
+#tip b.tt,.how b.tt{display:block;font-family:"IM Fell English",Georgia,serif;font-weight:400;font-size:20px;line-height:1.15}
+#tip .meta,.how .meta{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--ale);margin:2px 0 6px}
+#tip ul,#tip ol,.how ul,.how ol{margin:4px 0;padding-left:19px}
+#tip .note,.how .note{font-size:13px;color:var(--ink-2);border-left:2px solid var(--ale);padding-left:9px;margin-top:6px}
+#tip .buy,.how .buy{font-size:13px;color:var(--ink-2);margin:8px 0 0}
+.how{grid-column:1/-1;font-size:14px}
+.how summary{cursor:pointer;color:var(--ale);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.how>div{padding:8px 0 2px;max-width:62ch}
+.toast{font-size:13.5px;color:var(--moss);min-height:1.2em;margin:0}
+</style>
+</head><body>
+<div class="wrap">
+<header>
+  <div>
+    <h1>Feast of the Rings <em>Builder</em></h1>
+    <p>Choose how each dish is made. Cooking time, grocery cost and the finished guide update as you pick.</p>
+  </div>
+  <div class="presets" role="group" aria-label="Presets">
+    <button class="btn" type="button" id="pre-easy">Everything easy</button>
+    <button class="btn" type="button" id="pre-full">Everything from scratch</button>
+  </div>
+</header>
+
+<div class="layout">
+  <main id="meals"></main>
+  <aside>
+    <div class="panel" aria-live="polite">
+      <h2>Your feast</h2>
+      <div class="big">
+        <div><b id="tot-time">–</b><span>hands-on cooking</span></div>
+        <div><b id="tot-cost">–</b><span>groceries, estimated</span></div>
+      </div>
+      <div class="sess" id="sess"></div>
+      <p class="hint" id="sess-note"></p>
+      <div class="lbl">Groceries</div>
+      <div class="srow" style="grid-template-columns:1fr auto"><span>Food</span><span class="mono" id="c-food"></span></div>
+      <div class="srow" style="grid-template-columns:1fr auto"><span>Drinks</span><span class="mono" id="c-drink"></span></div>
+      <label class="price" for="price">Prices near you <input id="price" type="number" min="50" max="250" step="5" value="100" inputmode="numeric"> % of these estimates</label>
+      <p class="hint">Costs are rough estimates for whole packages at a US grocery, not checked prices. Pantry staples are left out. Items shared by two dishes count once.</p>
+    </div>
+    <div class="panel">
+      <h2>Saved configurations</h2>
+      <div class="saverow"><input id="cfg-name" type="text" maxlength="40" placeholder="Name this menu" aria-label="Configuration name"><button class="btn primary" type="button" id="cfg-save">Save</button></div>
+      <p class="toast" id="cfg-msg" role="status"></p>
+      <ul class="saves" id="saves"></ul>
+      <p class="hint" id="saves-note">Loading saved configurations…</p>
+    </div>
+  </aside>
+</div>
+
+<section id="doc">
+  <div class="dochead">
+    <h2>The finished guide</h2>
+    <div class="acts">
+      <label><input type="checkbox" id="with-pics" checked> Include pictures</label>
+      <button class="btn primary" type="button" id="dl" hidden>Download guide (.html)</button>
+      <span class="toast" id="dl-msg" role="status"></span>
+    </div>
+  </div>
+  <div class="paper" id="paper"></div>
+</section>
+</div>
+
+<script>
+const D = {"dishes": [{"id": "pubcheese", "meal": "m1", "name": "Pub cheese and oatcakes", "drink": false, "levels": {"full": {"label": "From scratch", "serve": "Green Dragon pub cheese on oatcakes, pickled onion", "t": {"d2": 13, "am": 2}, "items": [["Raw cashews, 100 g", 3.5], ["Oatcakes", 5], ["Pickled onions", 4]], "html": "\u003cul>\u003cli>¾ cup (100 g) raw cashews, soaked 1 hour in just-boiled water, drained\u003c/li>\u003cli>2 Tbsp nutritional yeast, 1 Tbsp white miso\u003c/li>\u003cli>1 tsp Dijon and 1 tsp wholegrain mustard\u003c/li>\u003cli>¼ tsp smoked paprika, ¼ tsp garlic powder, 1 tsp cider vinegar\u003c/li>\u003cli>3–4 Tbsp of the porter; salt\u003c/li>\u003c/ul>\n      \u003col>\u003cli>Blend everything until completely smooth, adding porter until it is the texture of soft butter.\u003c/li>\u003cli>Pack into a crock; chill. It firms and sharpens overnight.\u003c/li>\u003c/ol>\n      \u003cdiv class=\"note\">Serve with store-bought oatcakes and pickled onions. It comes back at the Prancing Pony if any survives.\u003c/div>", "note": "1 hour soak"}, "easy": {"label": "Bought", "serve": "Bought pub cheese on oatcakes, pickled onion", "t": {"am": 1}, "items": [["Vegan cheddar-style spread", 7], ["Oatcakes", 5], ["Pickled onions", 4]], "html": "\u003cul>\u003cli>A tub of sharp vegan cheddar-style spread\u003c/li>\u003cli>Stir in 1 tsp wholegrain mustard and a spoonful of porter\u003c/li>\u003c/ul>", "note": ""}}}, {"id": "parkin", "meal": "m1", "name": "Birthday cake", "drink": false, "levels": {"full": {"label": "From scratch", "serve": "Birthday parkin", "t": {"d3": 13, "am": 2}, "items": [["Golden syrup", 5], ["Molasses", 4], ["Rolled oats", 3], ["Vegan butter", 5]], "html": "\u003cul>\u003cli>1 cup (100 g) rolled oats, pulsed to a coarse meal\u003c/li>\u003cli>¾ cup (100 g) all-purpose flour\u003c/li>\u003cli>1½ tsp ground ginger, ½ tsp cinnamon, ½ tsp baking soda, pinch of salt\u003c/li>\u003cli>⅓ cup (75 g) vegan butter\u003c/li>\u003cli>⅓ cup (110 g) golden syrup, 2 Tbsp (40 g) molasses, ¼ cup (50 g) dark brown sugar\u003c/li>\u003cli>⅓ cup (80 ml) oat milk\u003c/li>\u003c/ul>\n      \u003col>\u003cli>Oven 300 °F. Line the tin. Melt butter, syrup, molasses and sugar together; don't boil.\u003c/li>\u003cli>Stir into the dry ingredients with the milk. It will be a loose batter.\u003c/li>\u003cli>Bake 40–45 min until just firm. Cool in the tin, wrap tightly and leave it alone for three days.\u003c/li>\u003c/ol>\n      \u003cdiv class=\"note\">Parkin is the one cake that wants to be made early: it turns dark and sticky as it sits. Half at the party, half at Sam's wedding twelve hours later.\u003c/div>", "note": "45 min oven, three days ahead"}, "easy": {"label": "Bought", "serve": "Sticky ginger loaf", "t": {}, "items": [["Vegan sticky ginger loaf", 7]], "html": "\u003cul>\u003cli>A bought vegan sticky ginger loaf. Half at the party, half at the wedding.\u003c/li>\u003c/ul>", "note": ""}}}, {"id": "rolls", "meal": "m1", "name": "Sausage rolls", "drink": false, "levels": {"full": {"label": "From scratch", "serve": "Sam's sausage rolls with tomato jam", "t": {"d3": 13, "d1": 42, "am": 4}, "items": [["Cremini mushrooms, 8 oz", 3], ["Walnuts", 4], ["Vegan puff pastry, 2-sheet box", 6], ["Cherry tomatoes, 1 pint (jam)", 4], ["Panko", 2.5], ["Onion", 1]], "html": "\u003cul>\u003cli>8 oz cremini mushrooms, pulsed fine\u003c/li>\u003cli>½ cup (60 g) walnuts, toasted and pulsed\u003c/li>\u003cli>1 small onion, finely diced; 2 cloves garlic\u003c/li>\u003cli>1 Tbsp soy sauce, 1 tsp chopped sage, ½ tsp thyme, ¼ tsp ground fennel, nutmeg, pepper\u003c/li>\u003cli>½ cup (50 g) panko\u003c/li>\u003cli>1 sheet vegan puff pastry, thawed; plant milk and a drop of maple to glaze\u003c/li>\u003cli>Jam: 1 pint cherry tomatoes, halved; 2 Tbsp brown sugar; 1 Tbsp cider vinegar; ¼ tsp smoked paprika; pinch of chili; salt\u003c/li>\u003c/ul>\n      \u003col>\u003cli>Jam: simmer everything 25–30 min, stirring, until thick and glossy. Jar it.\u003c/li>\u003cli>Fry the onion in oil 5 min, add mushrooms and cook until the pan is dry, about 10 min. Garlic, soy, herbs, spices. Off the heat, stir in walnuts and panko. Cool.\u003c/li>\u003cli>Cut the pastry into two long strips. Shape a log of filling down each, roll up, seam underneath. Glaze, cut each into 4, snip the tops.\u003c/li>\u003cli>Bake at 400 °F for 22–25 min until deep gold. Morning of: 8 min at 350 °F to wake them up.\u003c/li>\u003c/ol>\n      \u003cdiv class=\"note\">On screen it's sausages, tomatoes and bacon in one pan. Here the sausage and the tomato come now; the bacon turns up at Weathertop.\u003c/div>", "note": "30 min simmer, 25 min oven"}, "easy": {"label": "Shortcut", "serve": "Sausage rolls with tomato chutney", "t": {"d1": 11, "am": 2}, "items": [["Vegan sausages, 4", 7], ["Vegan puff pastry, 2-sheet box", 6], ["Tomato chutney", 5]], "html": "\u003cul>\u003cli>4 vegan sausages, 1 sheet vegan puff pastry, plant milk\u003c/li>\u003cli>Cut the pastry into 4 strips, roll a sausage in each, seam underneath\u003c/li>\u003cli>Brush, cut each in two, snip the tops; bake at 400 °F for 22–25 min\u003c/li>\u003cli>Reheat 8 min in the morning; serve with a jar of tomato chutney\u003c/li>\u003c/ul>", "note": "25 min oven"}}}, {"id": "potted", "meal": "m1", "name": "Mushrooms on toast", "drink": false, "levels": {"full": {"label": "From scratch", "serve": "Farmer Maggot's potted mushrooms on thin toast", "t": {"d2": 30, "am": 4}, "items": [["Mixed mushrooms, 12 oz", 7], ["Shallot", 1], ["White loaf", 4], ["Vegan butter", 5]], "html": "\u003cul>\u003cli>12 oz mixed mushrooms, chopped small\u003c/li>\u003cli>5 Tbsp vegan butter (3 to cook, 2 to seal)\u003c/li>\u003cli>1 shallot, minced; 1 clove garlic; leaves from 3 thyme sprigs\u003c/li>\u003cli>2 Tbsp fino sherry; nutmeg; lemon; salt and pepper\u003c/li>\u003cli>Thin toasts, made in the morning\u003c/li>\u003c/ul>\n      \u003col>\u003cli>Soften the shallot in 3 Tbsp butter, add mushrooms and thyme, and cook hard until all the liquid is gone and they start to fry, 10–12 min.\u003c/li>\u003cli>Garlic for a minute, then the sherry; let it vanish. Nutmeg, a squeeze of lemon, season firmly.\u003c/li>\u003cli>Press into two small jars. Melt the last 2 Tbsp butter and pour over to seal. Chill.\u003c/li>\u003c/ol>\n      \u003cdiv class=\"note\">Take them out when you press play so the butter softens by the time the hobbits hit the bottom of the hill.\u003c/div>", "note": ""}, "easy": {"label": "Bought", "serve": "Mushroom pâté on thin toast", "t": {"am": 2}, "items": [["Mushroom pâté", 7], ["White loaf", 4]], "html": "\u003cul>\u003cli>A tub of mushroom pâté; toast thin slices of white bread in the morning\u003c/li>\u003c/ul>", "note": ""}}}, {"id": "scratch", "meal": "m2", "name": "Scratchings", "drink": false, "levels": {"full": {"label": "From scratch", "serve": "Shiitake scratchings", "t": {"d1": 5}, "items": [["Shiitake, 6 oz", 6]], "html": "\u003cul>\u003cli>6 oz shiitake caps, sliced ¼ inch\u003c/li>\u003cli>1½ Tbsp olive oil, 1 Tbsp tamari, 1 tsp maple syrup\u003c/li>\u003cli>½ tsp smoked paprika; flaky salt\u003c/li>\u003c/ul>\n      \u003col>\u003cli>Toss everything but the salt. Spread on a lined sheet pan in one layer.\u003c/li>\u003cli>Bake at 350 °F for 25–30 min, turning once, until dark and shrunken. They crisp as they cool.\u003c/li>\u003cli>Salt, and keep in an open bowl. Five minutes in a warm oven revives them.\u003c/li>\u003c/ol>\n      \u003cdiv class=\"note\">At the Pony they're pork scratchings; ten minutes later on Weathertop they're the nice crispy bacon.\u003c/div>", "note": "28 min toaster oven"}, "easy": {"label": "Bought", "serve": "Shiitake crisps", "t": {}, "items": [["Shiitake crisps or mushroom jerky", 6]], "html": "\u003cul>\u003cli>A bag of shiitake crisps or mushroom jerky\u003c/li>\u003c/ul>", "note": ""}}}, {"id": "turnovers", "meal": "m2", "name": "Thrown apple turnovers", "drink": false, "levels": {"full": {"label": "From scratch", "serve": "Apple turnovers, thrown", "t": {"d1": 20}, "items": [["Vegan puff pastry, 2-sheet box", 6], ["Tart apple", 1.5]], "html": "\u003cul>\u003cli>1 sheet vegan puff pastry, cut into 4 squares\u003c/li>\u003cli>1 large tart apple, peeled, in small dice\u003c/li>\u003cli>1 Tbsp brown sugar, ½ tsp cinnamon, 1 tsp lemon juice, 1 tsp cornstarch\u003c/li>\u003cli>Plant milk and coarse sugar for the tops\u003c/li>\u003c/ul>\n      \u003col>\u003cli>Cook the apple with sugar, cinnamon and lemon 4 min; stir in the cornstarch; cool.\u003c/li>\u003cli>Spoon onto the squares, fold into triangles, crimp hard with a fork — these have to survive flight. Cut a vent, brush, sugar.\u003c/li>\u003cli>Bake at 400 °F for 18–20 min. Wrap each in a twist of parchment.\u003c/li>\u003c/ol>\n      \u003cdiv class=\"note\">Two fly at second breakfast. The other two are the plunder from the Isengard storeroom at the end of film two.\u003c/div>", "note": "20 min oven"}, "easy": {"label": "Shortcut", "serve": "Apple turnovers, thrown", "t": {"d1": 10}, "items": [["Vegan puff pastry, 2-sheet box", 6], ["Apple pie filling", 4]], "html": "\u003cul>\u003cli>1 sheet vegan puff pastry in 4 squares; a heaped spoon of apple pie filling on each\u003c/li>\u003cli>Fold, crimp hard, vent, sugar; bake at 400 °F for 18–20 min\u003c/li>\u003cli>Wrap each in parchment. Two fly at second breakfast; two are for the Isengard storeroom\u003c/li>\u003c/ul>", "note": "20 min oven"}}}, {"id": "ajo", "meal": "m3", "name": "Ajo blanco", "drink": false, "levels": {"full": {"label": "From scratch", "serve": "Ajo blanco of Imladris with green grapes", "t": {"d1": 15}, "items": [["Blanched almonds, 100 g", 5], ["Green grapes", 4], ["Sherry vinegar", 5], ["White loaf", 4]], "html": "\u003cul>\u003cli>¾ cup (100 g) blanched almonds\u003c/li>\u003cli>1 slice (40 g) day-old white bread, crusts off\u003c/li>\u003cli>1 small clove garlic\u003c/li>\u003cli>1 cup (240 ml) ice water\u003c/li>\u003cli>3 Tbsp good olive oil, 2 tsp sherry vinegar, ½ tsp salt\u003c/li>\u003cli>To serve: green grapes, halved; a few drops of olive oil\u003c/li>\u003c/ul>\n      \u003col>\u003cli>Soak almonds and bread in the water for 30 min.\u003c/li>\u003cli>Blend with the garlic, oil, vinegar and salt for a full two minutes, until silk-smooth. Strain if your blender is modest.\u003c/li>\u003cli>Chill overnight. Stir, thin with a splash of cold water, pour into stemmed glasses, float the grapes and dot with oil.\u003c/li>\u003c/ol>\n      \u003cdiv class=\"note\">A thousand-year-old Andalusian soup that happens to be vegan, white as a Rivendell colonnade, and the textbook partner for fino.\u003c/div>", "note": "30 min soak"}, "easy": {"label": "Quick", "serve": "Five-minute ajo blanco with green grapes", "t": {"d1": 5}, "items": [["Unsweetened almond milk", 4], ["Almond flour", 8], ["Green grapes", 4], ["Sherry vinegar", 5], ["White loaf", 4]], "html": "\u003cul>\u003cli>1 cup cold unsweetened almond milk, ⅓ cup almond flour, 1 slice white bread, 1 small clove garlic\u003c/li>\u003cli>2 Tbsp olive oil, 2 tsp sherry vinegar, ½ tsp salt\u003c/li>\u003cli>Blend a full minute; chill overnight; serve in glasses with halved grapes\u003c/li>\u003c/ul>", "note": ""}}}, {"id": "truffles", "meal": "m3", "name": "Mithril truffles", "drink": false, "levels": {"full": {"label": "From scratch", "serve": "A mithril truffle", "t": {"d2": 25}, "items": [["Dark chocolate 70%, 100 g", 4], ["Coconut milk, 1 can", 2.5], ["Tahini", 7], ["Black sesame seeds", 3], ["Edible silver lustre dust", 7]], "html": "\u003cul>\u003cli>3½ oz (100 g) dark chocolate, 70%, chopped (check it's dairy-free)\u003c/li>\u003cli>¼ cup (60 ml) full-fat coconut milk\u003c/li>\u003cli>1 Tbsp black tahini (ordinary tahini works)\u003c/li>\u003cli>Pinch of smoked salt\u003c/li>\u003cli>Black sesame seeds to coat; edible silver lustre dust\u003c/li>\u003c/ul>\n      \u003col>\u003cli>Heat the coconut milk to steaming, pour over the chocolate, wait a minute, stir glossy. Stir in tahini and salt.\u003c/li>\u003cli>Chill 2 hours. Roll into small balls, then through the sesame seeds.\u003c/li>\u003cli>Touch the top of each with a fingertip of silver dust: the vein in the rock.\u003c/li>\u003c/ol>\n      \u003cdiv class=\"note\">Dwarf food as I imagine it: dark, dense, mined rather than grown. Use lustre dust labelled vegan — some silver dragées are glazed with shellac.\u003c/div>", "note": "2 hours chilling"}, "easy": {"label": "Bought", "serve": "A mithril truffle", "t": {"d1": 3}, "items": [["Dairy-free dark chocolate truffles", 9], ["Black sesame seeds", 3], ["Edible silver lustre dust", 7]], "html": "\u003cul>\u003cli>A box of dairy-free dark chocolate truffles\u003c/li>\u003cli>Roll in black sesame seeds; touch each with silver dust\u003c/li>\u003c/ul>", "note": ""}}}, {"id": "lembas", "meal": "m3", "name": "Lembas", "drink": false, "levels": {"full": {"label": "From scratch", "serve": "Lembas", "t": {"d1": 25}, "items": [["Almond flour", 8], ["Rolled oats", 3], ["Collard greens", 3], ["Lemon", 1]], "html": "\u003cul>\u003cli>1 cup (90 g) rolled oats, ground to flour\u003c/li>\u003cli>½ cup (50 g) almond flour, ¼ cup (30 g) all-purpose flour\u003c/li>\u003cli>½ tsp ground cardamom, ¼ tsp salt, zest of 1 lemon\u003c/li>\u003cli>3 Tbsp olive oil, 3 Tbsp maple syrup, 1–2 Tbsp water\u003c/li>\u003cli>½ tsp orange blossom water, if you have it\u003c/li>\u003cli>Parchment, 8 blanched collard leaves, twine\u003c/li>\u003c/ul>\n      \u003col>\u003cli>Mix dry, add wet, and press into a dough that just holds.\u003c/li>\u003cli>Pat out ⅜ inch thick, cut 8 rectangles, and score one diagonal line across each like the vein of a leaf.\u003c/li>\u003cli>Bake at 325 °F for 16–18 min until gold at the edges. Cool; wrap each in parchment, then a collard leaf, and tie.\u003c/li>\u003c/ol>\n      \u003cdiv class=\"note\">Ration: two at Lórien, then halves at Amon Hen, in the Emyn Muil and on the road to Cirith Ungol. That uses five; the other three are the \"four\" Merry owns up to. Keep the crumbs in the last leaf.\u003c/div>", "note": "17 min toaster oven"}, "easy": {"label": "Bought", "serve": "Lembas", "t": {"d1": 5}, "items": [["Vegan shortbread or oat biscuits, 8", 5]], "html": "\u003cul>\u003cli>8 vegan shortbread or oat biscuits\u003c/li>\u003cli>Wrap each in parchment and tie with twine\u003c/li>\u003cli>Two at Lórien, then halves at Amon Hen, the Emyn Muil and Cirith Ungol\u003c/li>\u003c/ul>", "note": ""}}}, {"id": "wriggling", "meal": "m4", "name": "Raw and wriggling", "drink": false, "levels": {"full": {"label": "From scratch", "serve": "Raw and wriggling", "t": {"d1": 10, "i1": 8}, "items": [["Hearts of palm, 1 can", 4], ["Kelp noodles", 5], ["Limes", 2], ["Cucumber", 1.5], ["Red onion", 1], ["Jalapeño", 0.5], ["Nori", 3], ["Cilantro", 2]], "html": "\u003cul>\u003cli>1 can (14 oz) hearts of palm, drained, sliced into thin coins\u003c/li>\u003cli>6 oz kelp noodles (or cooked, chilled glass noodles)\u003c/li>\u003cli>Juice of 2 limes; 1 Tbsp olive oil; salt\u003c/li>\u003cli>½ small red onion, shaved thin; ½ jalapeño, minced\u003c/li>\u003cli>½ cucumber, diced; 1 sheet nori, crumbled\u003c/li>\u003cli>Cilantro leaves\u003c/li>\u003c/ul>\n      \u003col>\u003cli>Night before: hearts of palm, onion, jalapeño, lime, oil and salt into a jar. Fridge.\u003c/li>\u003cli>Interval I: rinse the kelp noodles, soak 10 min in warm water with a squeeze of lime so they relax, drain, snip into finger lengths.\u003c/li>\u003cli>Toss everything together with the cucumber and nori. Cilantro on top. Cooler until the cue.\u003c/li>\u003c/ol>\n      \u003cdiv class=\"note\">The noodles are the wriggle; the nori is the river. The second half of the bowl waits in the cooler for the Forbidden Pool.\u003c/div>", "note": ""}, "easy": {"label": "Shortcut", "serve": "Raw and wriggling", "t": {"i1": 3}, "items": [["Seaweed salad, 1 tub", 6], ["Hearts of palm, 1 can", 4], ["Limes", 2]], "html": "\u003cul>\u003cli>A tub of seaweed salad, ½ can hearts of palm in coins, juice of 1 lime\u003c/li>\u003cli>Toss; half now, half for the Forbidden Pool\u003c/li>\u003c/ul>", "note": ""}}}, {"id": "bread", "meal": "m4", "name": "Maggoty bread", "drink": false, "levels": {"full": {"label": "Make it", "serve": "Maggoty bread", "t": {"i1": 4}, "items": [["Vegan flatbreads", 4], ["Tahini", 7], ["Pine nuts", 6]], "html": "\u003cul>\u003cli>2 vegan flatbreads or pitas\u003c/li>\u003cli>2 Tbsp black tahini, 1 tsp soy sauce, 1 tsp olive oil\u003c/li>\u003cli>2 Tbsp pine nuts\u003c/li>\u003cli>Flaky salt\u003c/li>\u003c/ul>\n      \u003col>\u003cli>Stir tahini, soy and oil into a black paste and spread it to the edges of the breads.\u003c/li>\u003cli>Press the pine nuts in. These are the maggots.\u003c/li>\u003cli>Bake at 425 °F for 6–7 min beside the burnt ends until the nuts are golden. Tear, don't cut.\u003c/li>\u003c/ol>\n      \u003cdiv class=\"note\">It looks terrible and tastes like toasted sesame. Regular tahini with a teaspoon of cocoa gives you the colour if you can't find black.\u003c/div>", "note": "7 min toaster oven"}}}, {"id": "burnt", "meal": "m4", "name": "Burnt ends", "drink": false, "levels": {"full": {"label": "From scratch", "serve": "Meat's-back-on-the-menu burnt ends", "t": {"i1": 9}, "items": [["Smoked or super-firm tofu, 8 oz", 4], ["Gochujang", 5], ["Black garlic", 6]], "html": "\u003cul>\u003cli>8 oz smoked or super-firm tofu, torn into ragged 1-inch pieces\u003c/li>\u003cli>1 Tbsp cornstarch, 1 Tbsp oil\u003c/li>\u003cli>Glaze: 1½ Tbsp gochujang, 1 Tbsp maple syrup, 1 Tbsp soy sauce, 1 tsp rice vinegar, 2 cloves black garlic mashed (or 1 clove fresh, grated)\u003c/li>\u003c/ul>\n      \u003col>\u003cli>Toss the tofu with cornstarch and oil. Roast at 425 °F for 20 min, turning once.\u003c/li>\u003cli>Tumble through the glaze, back in for 8–10 min until the corners blacken and the glaze goes tacky.\u003c/li>\u003cli>Carry the tray to the couch on a board. They're good hot and better warm.\u003c/li>\u003c/ol>\n      \u003cdiv class=\"note\">Torn, not cubed: the rough edges are what char.\u003c/div>", "note": "about 20 min air fryer"}, "easy": {"label": "Shortcut", "serve": "Burnt ends", "t": {"i1": 3}, "items": [["Baked or smoked tofu, 8 oz", 5], ["Bottled Korean barbecue sauce", 5]], "html": "\u003cul>\u003cli>8 oz baked or smoked tofu, torn; 3 Tbsp bottled Korean barbecue or gochujang sauce\u003c/li>\u003cli>Air-fry at 400 °F for about 10 min, until the corners char\u003c/li>\u003c/ul>", "note": "10 min air fryer"}}}, {"id": "ent", "meal": "m5", "name": "Ent-draught", "drink": true, "levels": {"full": {"label": "With syrup", "serve": "Ent-draught with rosemary-juniper syrup", "t": {"d1": 2}, "items": [["Maple water", 5], ["Rosemary", 2.5], ["Juniper berries", 5], ["Limes", 2]], "html": "\u003cul>\u003cli>¼ cup (50 g) sugar, ¼ cup (60 ml) water\u003c/li>\u003cli>2 rosemary sprigs, 6 juniper berries, lightly crushed\u003c/li>\u003c/ul>\n      \u003col>\u003cli>Simmer 5 min, cool with the rosemary in it, strain.\u003c/li>\u003cli>Per glass: 1 Tbsp syrup, juice of ½ lime, 6 oz cold maple water, ice, a rosemary sprig standing up like a sapling.\u003c/li>\u003c/ol>\n      \u003cdiv class=\"note\">Maple water is tree sap, more or less straight from the trunk. It's the nearest thing a shop sells to what an Ent would pour.\u003c/div>", "note": ""}, "easy": {"label": "Plain", "serve": "Ent-draught: maple water, lime, rosemary", "t": {}, "items": [["Maple water", 5], ["Rosemary", 2.5], ["Limes", 2]], "html": "\u003cul>\u003cli>Maple water over ice with lime and a sprig of rosemary\u003c/li>\u003c/ul>", "note": ""}}}, {"id": "broth", "meal": "m5", "name": "Éowyn's broth", "drink": false, "levels": {"full": {"label": "From scratch", "serve": "Éowyn's broth, from a mug", "t": {"d1": 13, "i1": 3}, "items": [["Beet, raw", 1.5], ["Carrot", 0.5], ["Vegetable stock, 1 qt", 3], ["Dill", 2.5], ["Caraway seeds", 4]], "html": "\u003cul>\u003cli>1 medium beet (about 6 oz), peeled and grated\u003c/li>\u003cli>1 small carrot, grated; ½ small onion, sliced\u003c/li>\u003cli>1 tsp caraway seeds, 1 bay leaf\u003c/li>\u003cli>2½ cups (600 ml) vegetable stock\u003c/li>\u003cli>1 tsp cider vinegar, 1 tsp sugar, salt\u003c/li>\u003cli>Dill fronds for the mug\u003c/li>\u003c/ul>\n      \u003col>\u003cli>Simmer everything but the vinegar and dill for 25 min.\u003c/li>\u003cli>Strain, pressing hard. Add the vinegar, then salt until it tastes like something.\u003c/li>\u003cli>Interval I: bring to a boil and pour into a warmed flask. Dill in the mugs.\u003c/li>\u003c/ol>\n      \u003cdiv class=\"note\">Rohan's kitchen is rye, roots and caraway. A clear red broth is also light enough to leave room for Sam's stew eighteen minutes later.\u003c/div>", "note": "25 min simmer"}, "easy": {"label": "Shortcut", "serve": "Éowyn's broth, from a mug", "t": {"d1": 2, "i1": 1}, "items": [["Vegetable stock, 1 qt", 3], ["Bottled beet juice", 5], ["Caraway seeds", 4]], "html": "\u003cul>\u003cli>1½ cups vegetable broth, ½ cup beet juice, ½ tsp caraway, 1 tsp cider vinegar, salt\u003c/li>\u003cli>Microwave 3 min at Interval I; into a warmed flask\u003c/li>\u003c/ul>", "note": ""}}}, {"id": "fricassee", "meal": "m5", "name": "Coney fricassee", "drink": false, "levels": {"full": {"label": "From scratch", "serve": "Coney fricassee with po-ta-toes, and the nasty chips", "t": {"d1": 34, "i1": 3}, "items": [["Oyster mushrooms, 8 oz", 7], ["Butter beans, 1 can", 2], ["Baby potatoes", 2.5], ["Leek", 2], ["Oat cream", 4], ["Tarragon", 3], ["Thyme", 2.5], ["Vegetable stock, 1 qt", 3], ["Salt-and-vinegar kettle chips", 4]], "html": "\u003cul>\u003cli>8 oz oyster mushrooms, torn into strips — the coney\u003c/li>\u003cli>1 can (15 oz) butter beans, drained\u003c/li>\u003cli>8 oz baby potatoes, halved\u003c/li>\u003cli>1 leek, sliced; 2 cloves garlic\u003c/li>\u003cli>½ cup (120 ml) dry white wine; 1 cup (240 ml) vegetable stock\u003c/li>\u003cli>1 Tbsp Dijon, 1 tsp wholegrain mustard\u003c/li>\u003cli>⅓ cup (80 ml) unsweetened oat cream\u003c/li>\u003cli>2 thyme sprigs, 1 bay leaf, 1 sage leaf; 1 Tbsp chopped tarragon\u003c/li>\u003cli>A bag of salt-and-vinegar kettle chips\u003c/li>\u003c/ul>\n      \u003col>\u003cli>Brown the mushrooms hard in olive oil; lift out. Soften the leek in the same pan, add garlic, then the wine; reduce by half.\u003c/li>\u003cli>Stock, potatoes, thyme, bay, sage. Simmer 15 min until the potatoes are tender.\u003c/li>\u003cli>Add beans, mustards, cream and the mushrooms; 5 min more. Tarragon, salt, pepper.\u003c/li>\u003cli>Interval I: reheat to a full bubble and into a warmed wide-mouth flask. Eat from bowls with the chips alongside.\u003c/li>\u003c/ol>\n      \u003cdiv class=\"note\">Rabbit in mustard and tarragon is the dish Sam would have made with a proper kitchen and the herbs he asked Gollum for. The chips settle the fish-and-chips argument in Gollum's favour.\u003c/div>", "note": "uses ½ cup dry white wine"}, "easy": {"label": "Shortcut", "serve": "Store-cupboard fricassee, and the nasty chips", "t": {"d1": 11, "i1": 2}, "items": [["Mushrooms, 4 oz", 2.5], ["Vegan cream of mushroom soup", 4.5], ["Butter beans, 1 can", 2], ["Canned new potatoes", 2], ["Salt-and-vinegar kettle chips", 4]], "html": "\u003cul>\u003cli>Sauté 4 oz sliced mushrooms 5 min\u003c/li>\u003cli>Add a carton of vegan cream of mushroom soup, a can of butter beans, a can of new potatoes (halved), 1 Tbsp Dijon, 1 tsp dried tarragon\u003c/li>\u003cli>Simmer 8 min. Reheat at Interval I into a warmed flask\u003c/li>\u003c/ul>", "note": ""}}}, {"id": "pork", "meal": "m6", "name": "Salted \"pork\"", "drink": false, "levels": {"full": {"label": "From scratch", "serve": "Salted \"pork\" of celeriac, with mustard", "t": {"d2": 26, "i2": 10}, "items": [["Celeriac", 5], ["Whole cloves", 4], ["Liquid smoke", 3]], "html": "\u003cul>\u003cli>1 medium celeriac (about 1½ lb), scrubbed, skin on\u003c/li>\u003cli>Olive oil and 1 Tbsp coarse salt\u003c/li>\u003cli>Glaze: 2 Tbsp maple syrup, 1 Tbsp Dijon, 1 Tbsp soy sauce, ½ tsp smoked paprika, ¼ tsp liquid smoke\u003c/li>\u003cli>8 whole cloves; flaky salt\u003c/li>\u003c/ul>\n      \u003col>\u003cli>Rub the celeriac with oil and the coarse salt, wrap in foil, roast at 400 °F for 1½–2 hours until a knife meets no resistance.\u003c/li>\u003cli>Unwrap and cool. Peel away the skin, score the top in diamonds, stud with cloves.\u003c/li>\u003cli>Brush with glaze and roast at 425 °F for 20 min, basting twice, until lacquered. Cool, wrap, fridge.\u003c/li>\u003cli>Interval II: carve into thin slices, lay on a tray, brush with the last of the glaze and warm for 10 min. Flaky salt.\u003c/li>\u003c/ol>\n      \u003cdiv class=\"note\">It carves pink-edged and holds a clove like a Christmas ham. Bring it to the couch whole on the board for the Isengard scene and carve the rest for Rohan.\u003c/div>", "note": "2½ hours oven, two days ahead"}, "easy": {"label": "Bought", "serve": "Salted \"pork\": glazed slices of a bought roast", "t": {"i2": 7}, "items": [["Vegan ham-style roast", 10]], "html": "\u003cul>\u003cli>A ready-to-eat vegan ham-style or smoked seitan roast\u003c/li>\u003cli>Slice thick, brush with 1 Tbsp maple stirred with 1 Tbsp Dijon\u003c/li>\u003cli>Warm at 400 °F for 10 min\u003c/li>\u003c/ul>", "note": "10 min toaster oven"}}}, {"id": "beet", "meal": "m6", "name": "The Rohan board", "drink": false, "levels": {"full": {"label": "From scratch", "serve": "The Rohan board with beet and horseradish", "t": {"d1": 5, "i2": 4}, "items": [["Dense dark rye", 6], ["Caraway sauerkraut", 6], ["Dill pickles", 4], ["Cooked beet", 3], ["Prepared horseradish", 4]], "html": "\u003cul>\u003cli>1 small cooked beet, grated\u003c/li>\u003cli>1 Tbsp prepared horseradish (check it's dairy-free)\u003c/li>\u003cli>1 tsp cider vinegar, pinch of sugar, salt\u003c/li>\u003c/ul>\n      \u003col>\u003cli>Stir. Taste. It should make your nose notice.\u003c/li>\u003c/ol>\n      \u003cdiv class=\"note\">The rest of the Rohan board is bought: a dense dark rye, caraway sauerkraut, dill pickles, strong mustard.\u003c/div>", "note": ""}, "easy": {"label": "Bought", "serve": "The Rohan board", "t": {}, "items": [["Dense dark rye", 6], ["Caraway sauerkraut", 6], ["Dill pickles", 4], ["Jarred beet horseradish", 5]], "html": "\u003cul>\u003cli>Dark rye, jarred beet horseradish, caraway sauerkraut, dill pickles, strong mustard\u003c/li>\u003c/ul>", "note": ""}}}, {"id": "tomatoes", "meal": "m7", "name": "Burst tomatoes", "drink": false, "levels": {"full": {"label": "Make it", "serve": "Burst tomatoes with torn bread and olives", "t": {"i2": 5}, "items": [["Cherry tomatoes, 1 pint (supper)", 4], ["Ciabatta", 4], ["Black olives", 5], ["Thyme", 2.5], ["Garlic", 1]], "html": "\u003cul>\u003cli>1 pint cherry tomatoes, on the vine if you can\u003c/li>\u003cli>4 cloves garlic, unpeeled, lightly crushed\u003c/li>\u003cli>⅓ cup (80 ml) olive oil\u003c/li>\u003cli>3 thyme sprigs, flaky salt\u003c/li>\u003cli>Half a ciabatta, to tear; a bowl of black olives\u003c/li>\u003c/ul>\n      \u003col>\u003cli>Everything into a small baking dish, tomatoes rolling in the oil.\u003c/li>\u003cli>Roast at 400 °F for 35 min until the skins split and the oil runs red.\u003c/li>\u003cli>Leave in the switched-off oven until the cue; they're best warm, not hot.\u003c/li>\u003c/ol>\n      \u003cdiv class=\"note\">The white city sits at the latitude of a tomato-growing country. Leave a few tomatoes whole enough to burst when you bite them.\u003c/div>", "note": "40 min oven"}}}, {"id": "maitake", "meal": "m7", "name": "Hen-of-the-woods", "drink": false, "levels": {"full": {"label": "Make it", "serve": "Torn hen-of-the-woods", "t": {"i2": 6}, "items": [["Maitake, 2 clusters", 11], ["Lemon", 1]], "html": "\u003cul>\u003cli>2 maitake (hen-of-the-woods) clusters, about 4 oz each, left whole\u003c/li>\u003cli>2 Tbsp olive oil, salt, black pepper\u003c/li>\u003cli>½ tsp dried thyme, ½ tsp dried sage\u003c/li>\u003cli>Zest and juice of ½ lemon\u003c/li>\u003c/ul>\n      \u003col>\u003cli>Brush the clusters all over with oil, salt, pepper and herbs, working it between the fronds.\u003c/li>\u003cli>Roast at 400 °F for 20–22 min on a sheet pan beside the tomatoes until the edges frill and crisp.\u003c/li>\u003cli>Lemon zest and juice. Serve whole, one each.\u003c/li>\u003c/ol>\n      \u003cdiv class=\"note\">On screen it's a roast bird. A mushroom called hen-of-the-woods is the right answer, and it tears along the grain the same way.\u003c/div>", "note": "12 min air fryer"}}}, {"id": "cream", "meal": "m8", "name": "Strawberries and cream", "drink": false, "levels": {"full": {"label": "From scratch", "serve": "Strawberries and Shire cream", "t": {"d1": 11, "i2": 3}, "items": [["Strawberries, ½ pint", 5], ["Coconut milk, 1 can", 2.5], ["Oat milk", 4], ["Elderflower cordial", 7]], "html": "\u003cul>\u003cli>¾ cup (180 ml) full-fat coconut milk\u003c/li>\u003cli>½ cup (120 ml) oat milk\u003c/li>\u003cli>2 Tbsp sugar, 1½ Tbsp cornstarch, pinch of salt\u003c/li>\u003cli>½ tsp vanilla, 1 tsp lemon zest\u003c/li>\u003cli>½ pint strawberries, hulled and halved; 1 tsp sugar; 1 tsp elderflower cordial\u003c/li>\u003c/ul>\n      \u003col>\u003cli>Whisk milks, sugar, cornstarch and salt cold in a small pan. Heat, stirring all the time, until it thickens and bubbles for a full minute.\u003c/li>\u003cli>Off the heat: vanilla and zest. Pour into two small jars, press a circle of parchment onto the surface, chill overnight.\u003c/li>\u003cli>Interval II: toss the berries with sugar and cordial. At the cue, pile them on the cream.\u003c/li>\u003c/ol>\n      \u003cdiv class=\"note\">If the berries are pale and out of season, roast them 15 min at 350 °F with the sugar first; they come back to life. The cream sets soft, like a pudding you can stand a spoon in.\u003c/div>", "note": "sets overnight"}, "easy": {"label": "Shortcut", "serve": "Strawberries and cream", "t": {"d1": 2, "i2": 1}, "items": [["Vegan vanilla pudding or coconut yogurt", 5], ["Strawberries, ½ pint", 5]], "html": "\u003cul>\u003cli>Pudding or thick coconut yogurt into two jars\u003c/li>\u003cli>Strawberries tossed with 1 tsp sugar and a squeeze of lemon at Interval II\u003c/li>\u003c/ul>", "note": ""}}}], "meals": [{"id": "m1", "num": "I", "title": "Breakfast", "clock": "9:18 – 9:55 am", "realm": "The Shire"}, {"id": "m2", "num": "II", "title": "Second breakfast", "clock": "10:01 – 10:14 am", "realm": "Bree and the Wild"}, {"id": "m3", "num": "III", "title": "Elevenses", "clock": "10:35 am – 12:22 pm", "realm": "Elves and Dwarves"}, {"id": "m4", "num": "IV", "title": "Luncheon", "clock": "1:23 – 1:49 pm", "realm": "Gollum and the Orcs"}, {"id": "m5", "num": "V", "title": "Afternoon tea", "clock": "2:37 – 4:49 pm", "realm": "Fangorn, Rohan, Ithilien"}, {"id": "m6", "num": "VI", "title": "Dinner", "clock": "5:51 – 6:15 pm", "realm": "Isengard and Rohan"}, {"id": "m7", "num": "VII", "title": "Supper", "clock": "6:47 – 7:40 pm", "realm": "Gondor"}, {"id": "m8", "num": "", "title": "Afters", "clock": "8:32 – 9:47 pm", "realm": "Mordor, then home"}], "sessions": [{"id": "d3", "label": "Three days before", "limit": null}, {"id": "d2", "label": "Two days before", "limit": null}, {"id": "d1", "label": "The day before", "limit": null}, {"id": "am", "label": "The morning", "limit": null}, {"id": "i1", "label": "Interval I", "limit": 40}, {"id": "i2", "label": "Interval II", "limit": 45}], "over": {"am": 22, "i1": 8, "i2": 14}, "overIf": {"d1": 5}, "cues": [{"meal": "m1", "t": "~0:18", "clock": "9:18", "scene": "Tea at Bag End", "dishes": ["pubcheese"], "fallback": "—", "drink": ["Tea, then a thimble of red", "Tea, then a thimble of red", "Tea; tart cherry juice"]}, {"meal": "m1", "t": "~0:25", "clock": "9:25", "scene": "The Long-Expected Party", "dishes": ["parkin"], "fallback": "—", "drink": ["Dry cider", "Dry cider", "Sparkling apple"]}, {"meal": "m1", "t": "~0:41", "clock": "9:41", "scene": "At the Green Dragon", "dishes": [], "fallback": "—", "drink": ["Half a pint of porter", "Half a pint of porter", "Alcohol-free stout"]}, {"meal": "m1", "t": "~0:48", "clock": "9:48", "scene": "Sam's fire", "dishes": ["rolls"], "fallback": "—", "drink": ["Tea", "Tea", "Tea"]}, {"meal": "m1", "t": "~0:55", "clock": "9:55", "scene": "A short cut to mushrooms", "dishes": ["potted"], "fallback": "—", "drink": ["—", "—", "—"]}, {"meal": "m2", "t": "~1:01", "clock": "10:01", "scene": "The Prancing Pony", "dishes": ["scratch"], "fallback": "—", "drink": ["Half a pint of porter", "Half a pint of porter", "Alcohol-free stout"]}, {"meal": "m2", "t": "~1:08", "clock": "10:08", "scene": "Second breakfast", "dishes": ["turnovers"], "fallback": "A red apple, thrown", "drink": ["—", "—", "—"]}, {"meal": "m2", "t": "~1:14", "clock": "10:14", "scene": "Weathertop", "dishes": ["rolls", "scratch"], "fallback": "—", "drink": ["—", "—", "—"]}, {"meal": "m3", "t": "~1:35", "clock": "10:35", "scene": "Rivendell", "dishes": ["ajo"], "fallback": "Green grapes", "drink": ["Chilled fino sherry", "A small glass of sparkling", "Green grape juice with cold jasmine tea"]}, {"meal": "m3", "t": "~2:32", "clock": "11:32", "scene": "Moria: mithril, and the three doorways", "dishes": ["truffles"], "fallback": "Nothing. Pippin stays hungry.", "drink": ["A short porter", "Water", "Cold-brew coffee"]}, {"meal": "m3", "t": "~3:02", "clock": "12:02", "scene": "Farewell to Lórien", "dishes": ["lembas"], "fallback": "—", "drink": ["Cold white tea", "Cold white tea", "Cold white tea"]}, {"meal": "m3", "t": "~3:22", "clock": "12:22", "scene": "Amon Hen", "dishes": ["lembas"], "fallback": "—", "drink": ["—", "—", "—"]}, {"meal": "m4", "t": "~0:08", "clock": "1:23", "scene": "Emyn Muil", "dishes": ["lembas"], "fallback": "—", "drink": ["—", "—", "—"]}, {"meal": "m4", "t": "~0:22", "clock": "1:37", "scene": "The taming of Sméagol", "dishes": ["wriggling"], "fallback": "—", "drink": ["Salted lime soda", "Lime soda", "Lime soda"]}, {"meal": "m4", "t": "~0:34", "clock": "1:49", "scene": "The Uruk-hai", "dishes": ["bread", "burnt"], "fallback": "—", "drink": ["Orc-draught: a fire-cider shot", "Orc-draught: a fire-cider shot", "Orc-draught: a fire-cider shot"]}, {"meal": "m5", "t": "~1:22", "clock": "2:37", "scene": "Ent-draught", "dishes": [], "fallback": "—", "drink": ["@ent", "@ent", "@ent"]}, {"meal": "m5", "t": "~1:28", "clock": "2:43", "scene": "Éowyn's stew", "dishes": ["broth"], "fallback": "—", "drink": ["—", "—", "—"]}, {"meal": "m5", "t": "~1:46", "clock": "3:01", "scene": "Of herbs and stewed rabbit", "dishes": ["fricassee"], "fallback": "—", "drink": ["Dry white", "Dry cider", "Sparkling apple"]}, {"meal": "m5", "t": "~2:10", "clock": "3:25", "scene": "The Forbidden Pool", "dishes": ["wriggling"], "fallback": "—", "drink": ["—", "—", "—"]}, {"meal": "m5", "t": "~3:34", "clock": "4:49", "scene": "Flotsam and Jetsam", "dishes": ["turnovers"], "fallback": "A storeroom apple", "drink": ["Open the smoked beer", "Open the smoked beer", "Iced lapsang tea"]}, {"meal": "m6", "t": "~0:09", "clock": "5:51", "scene": "The road to Isengard", "dishes": ["pork"], "fallback": "—", "drink": ["Smoked beer", "Smoked beer", "Iced lapsang tea"]}, {"meal": "m6", "t": "~0:33", "clock": "6:15", "scene": "The feast at Meduseld", "dishes": ["beet"], "fallback": "—", "drink": ["An aquavit toast, then the drinking game in small lagers", "The drinking game, in small glasses of porter", "Alcohol-free stout"]}, {"meal": "m7", "t": "~1:05", "clock": "6:47", "scene": "The road to Cirith Ungol", "dishes": ["lembas"], "fallback": "—", "drink": ["Water", "Water", "Water"]}, {"meal": "m7", "t": "~1:36", "clock": "7:18", "scene": "Denethor's supper", "dishes": ["tomatoes", "maitake"], "fallback": "—", "drink": ["The dark red, poured carelessly", "The dark red, poured carelessly", "Pomegranate juice"]}, {"meal": "m7", "t": "~1:58", "clock": "7:40", "scene": "\"It's the Elves' bread!\"", "dishes": ["lembas"], "fallback": "—", "drink": ["—", "—", "—"]}, {"meal": "m8", "t": "~2:50", "clock": "8:32", "scene": "The Houses of Healing", "dishes": [], "fallback": "—", "drink": ["Kingsfoil: basil and lemon peel in hot water", "Kingsfoil: basil and lemon peel in hot water", "Kingsfoil: basil and lemon peel in hot water"]}, {"meal": "m8", "t": "~3:20", "clock": "9:02", "scene": "The slopes of Mount Doom", "dishes": ["cream"], "fallback": "—", "drink": ["The last of the water", "The last of the water", "The last of the water"]}, {"meal": "m8", "t": "~3:45", "clock": "9:27", "scene": "The coronation", "dishes": [], "fallback": "—", "drink": ["Something sparkling, standing up", "The rest of the sparkling, standing up", "Elderflower pressé"]}, {"meal": "m8", "t": "~3:55", "clock": "9:37", "scene": "Back at the Green Dragon", "dishes": [], "fallback": "—", "drink": ["A last short porter", "A last short porter", "Alcohol-free stout"]}, {"meal": "m8", "t": "~3:58", "clock": "9:40", "scene": "Sam's wedding", "dishes": ["parkin"], "fallback": "—", "drink": ["The last of the cider", "The last of the cider", "Sparkling apple"]}, {"meal": "m8", "t": "~4:05", "clock": "9:47", "scene": "The Grey Havens", "dishes": [], "fallback": "—", "drink": ["—", "—", "—"]}], "cellar": {"full": {"label": "Full cellar", "blurb": "Nine pairings chosen for the plates", "std": "about 8 to 10", "items": [["Porter, 4 × 16 oz", 12], ["Dry farmhouse cider, 750 ml", 12], ["Fino sherry, 375 ml", 14], ["Crisp dry white", 15], ["Dark southern red", 16], ["Rauchbier, 500 ml", 6], ["Amber lager × 2", 5], ["Sparkling, half bottle", 14], ["Fire cider", 12], ["Lime soda", 3]]}, "short": {"label": "Short cellar", "blurb": "Five bottles", "std": "about 7½", "items": [["Porter, 4 × 16 oz", 12], ["Dry farmhouse cider, 750 ml", 12], ["Dark southern red", 16], ["Rauchbier, 500 ml", 6], ["Sparkling, 1 bottle", 16], ["Fire cider", 12], ["Lime soda", 3]]}, "dry": {"label": "Dry", "blurb": "No alcohol", "std": "none", "items": [["Alcohol-free stout, 4-pack", 11], ["Sparkling apple", 5], ["Tart cherry juice", 6], ["Pomegranate juice", 6], ["Elderflower pressé", 5], ["Green grape juice", 5], ["Lapsang souchong tea", 8], ["Fire cider", 12], ["Lime soda", 3]]}}, "base": [["Basil (kingsfoil)", 3], ["Tea", 0]]};
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hm = m => m >= 60 ? Math.floor(m/60) + ' h ' + String(m%60).padStart(2,'0') + ' min' : m + ' min';
+const LEVELS = ['skip','easy','full'];
+const defaults = () => ({picks: Object.fromEntries(D.dishes.map(d => [d.id, d.levels.easy ? 'easy' : 'full'])), cellar: 'short', price: 100, name: ''});
+let state = defaults();
+const LS = 'feast-builder-current', LSS = 'feast-builder-saves';
+
+function clean(raw){            // accept only known dishes, levels and ranges; anything else falls back
+  const s = defaults(); if (!raw || typeof raw !== 'object') return s;
+  if (raw.picks && typeof raw.picks === 'object') for (const d of D.dishes){ const v = raw.picks[d.id]; if (v === 'skip' || (typeof v === 'string' && Object.prototype.hasOwnProperty.call(d.levels, v))) s.picks[d.id] = v; }
+  if (typeof raw.cellar === 'string' && Object.prototype.hasOwnProperty.call(D.cellar, raw.cellar)) s.cellar = raw.cellar;
+  const p = Number(raw.price); if (p >= 50 && p <= 250) s.price = Math.round(p);
+  if (typeof raw.name === 'string') s.name = raw.name.slice(0, 40);
+  return s;
+}
+const lv = d => state.picks[d.id] === 'skip' ? null : d.levels[state.picks[d.id]];
+const mins = L => Object.values(L.t).reduce((a,b) => a+b, 0);
+const price = L => L.items.reduce((a,i) => a+i[1], 0);
+const money = n => '$' + Math.round(n * state.price / 100);
+
+function compute(){
+  const t = Object.fromEntries(D.sessions.map(s => [s.id, 0])), items = new Map();
+  for (const d of D.dishes){ const L = lv(d); if (!L) continue;
+    for (const k in L.t) t[k] += L.t[k];
+    for (const [n,p] of L.items) items.set(n, Math.max(items.get(n) || 0, p)); }
+  for (const k in D.over) t[k] += D.over[k];
+  for (const k in D.overIf) if (t[k] > 0) t[k] += D.overIf[k];
+  for (const [n,p] of D.base) items.set(n, p);
+  const food = [...items.values()].reduce((a,b) => a+b, 0);
+  const drink = D.cellar[state.cellar].items.reduce((a,i) => a+i[1], 0);
+  return {t, total: Object.values(t).reduce((a,b) => a+b, 0), items, food, drink};
+}
+
+function buildControls(){
+  const main = $('meals'); main.textContent = '';
+  for (const m of D.meals){
+    const sec = document.createElement('section'); sec.className = 'meal';
+    sec.innerHTML = `<div class="mhead"><div><div class="num">${m.num ? 'Meal ' + esc(m.num) + ' · ' : ''}${esc(m.clock)}</div><h2>${esc(m.title)}</h2><div class="hint">${esc(m.realm)}</div></div><img src="img/${m.id}-food.jpg" alt="" width="1099" height="825" loading="lazy"></div>`;
+    for (const d of D.dishes.filter(x => x.meal === m.id)){
+      const row = document.createElement('div'); row.className = 'dish';
+      const opts = LEVELS.filter(k => k === 'skip' || d.levels[k]).map(k => {
+        const L = d.levels[k], id = `p-${d.id}-${k}`;
+        const sub = k === 'skip' ? 'Leave it out' : `<span class="mono" data-cost="${d.id}:${k}"></span>`;
+        return `<div class="opt" data-d="${d.id}" data-k="${k}"><input type="radio" name="p-${d.id}" id="${id}" value="${k}"><label for="${id}"><b>${k === 'skip' ? 'Skip' : esc(L.label)}</b><span>${sub}</span></label></div>`;
+      }).join('');
+      row.innerHTML = `<div><h3>${esc(d.name)}</h3><div class="now" id="now-${d.id}"></div></div><div class="opts" role="radiogroup" aria-label="${esc(d.name)}">${opts}</div><details class="how"><summary>Instructions for this pick</summary><div id="how-${d.id}"></div></details>`;
+      sec.appendChild(row);
+    }
+    main.appendChild(sec);
+  }
+  const cel = document.createElement('section'); cel.className = 'meal cellar';
+  cel.innerHTML = `<div class="mhead"><div><div class="num">All day</div><h2>The cellar</h2><div class="hint">What goes in the glass at each cue</div></div></div><div class="dish"><div><h3>Drinks</h3><div class="now" id="now-cellar"></div></div><div class="opts" role="radiogroup" aria-label="Drinks">${
+    Object.keys(D.cellar).map(k => `<div class="opt" data-c="${k}"><input type="radio" name="cellar" id="c-${k}" value="${k}"><label for="c-${k}"><b>${esc(D.cellar[k].label)}</b><span>${esc(D.cellar[k].blurb)} · <span class="mono" data-cellar="${k}"></span></span></label></div>`).join('')}</div></div>`;
+  main.appendChild(cel);
+  const tip = document.createElement('div'); tip.id = 'tip'; tip.hidden = true; tip.setAttribute('role', 'tooltip'); document.body.appendChild(tip);
+  const show = o => { tip.innerHTML = o.dataset.c ? cellarHtml(o.dataset.c) : howHtml(D.dishes.find(d => d.id === o.dataset.d), o.dataset.k); tip.hidden = false;
+    const r = o.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+    let left = Math.max(12, Math.min(r.left, innerWidth - w - 12)), top = r.bottom + 8;
+    if (top + h > innerHeight - 12) top = r.top - h - 8;
+    if (top < 12){               // no room above or below: sit beside the option instead of over it
+      top = Math.max(12, Math.min(r.top, innerHeight - h - 12));
+      left = r.left - w - 10 >= 12 ? r.left - w - 10 : (r.right + 10 + w <= innerWidth - 12 ? r.right + 10 : left); }
+    tip.style.left = left + 'px'; tip.style.top = top + 'px'; };
+  const hide = () => { tip.hidden = true; };
+  main.addEventListener('pointerover', e => { if (e.pointerType === 'touch') return; const o = e.target.closest('.opt'); if (o) show(o); });
+  main.addEventListener('pointerout', e => { const o = e.target.closest('.opt'); if (o && !o.contains(e.relatedTarget)) hide(); });
+  main.addEventListener('focusin', e => { const o = e.target.closest('.opt'); if (o && e.target.matches(':focus-visible')) show(o); });
+  main.addEventListener('focusout', hide);
+  addEventListener('scroll', hide, {passive: true});
+  main.addEventListener('change', e => {
+    const el = e.target; if (el.type !== 'radio') return;
+    if (el.name === 'cellar') state.cellar = el.value; else state.picks[el.name.slice(2)] = el.value;
+    update();
+  });
+}
+
+function howHtml(d, k){            // recipe markup is the page's own content
+  if (k === 'skip') return `<b class="tt">Skip ${esc(d.name.toLowerCase())}</b><div class="meta">no cooking · $0</div><p style="margin:0">Leave it off the menu. The scene stays on the cue sheet with nothing to eat.</p>`;
+  const L = d.levels[k], m = mins(L);
+  return `<b class="tt">${esc(L.serve)}</b><div class="meta">${m ? m + ' min hands-on' : 'no cooking'}${L.note ? ' · ' + esc(L.note) : ''} · ${money(price(L))}</div>${L.html}<p class="buy">To buy: ${L.items.map(i => esc(i[0])).join(', ')}</p>`;
+}
+function cellarHtml(k){ const C = D.cellar[k];
+  return `<b class="tt">${esc(C.label)}</b><div class="meta">${esc(C.blurb)} · standard drinks each: ${esc(C.std)}</div><ul>${C.items.map(i => `<li>${esc(i[0])} <span class="mono">${money(i[1])}</span></li>`).join('')}</ul>`;
+}
+function syncControls(){
+  for (const d of D.dishes){ const el = $(`p-${d.id}-${state.picks[d.id]}`); if (el) el.checked = true; }
+  const c = $('c-' + state.cellar); if (c) c.checked = true;
+  if (document.activeElement !== $('price')) $('price').value = state.price;
+  if (document.activeElement !== $('cfg-name')) $('cfg-name').value = state.name;
+}
+
+function update(){
+  const r = compute();
+  $('tot-time').textContent = hm(r.total);
+  $('tot-cost').textContent = money(r.food + r.drink);
+  $('c-food').textContent = money(r.food); $('c-drink').textContent = money(r.drink);
+  const max = Math.max(60, ...Object.values(r.t)); const sess = $('sess'); sess.textContent = '';
+  const over = [];
+  for (const s of D.sessions){
+    const v = r.t[s.id], row = document.createElement('div'); row.className = 'srow' + (v ? '' : ' zero');
+    row.innerHTML = `<span>${esc(s.label)}</span><span class="track"><span class="fill" style="width:${(v/max*100).toFixed(1)}%"></span>${s.limit ? `<span class="lim" style="left:${(s.limit/max*100).toFixed(1)}%"></span>` : ''}</span><span class="v mono">${v ? v + ' min' : '–'}</span>`;
+    sess.appendChild(row); if (s.limit && v > s.limit) over.push(s.label);
+  }
+  $('sess-note').className = over.length ? 'warn' : 'hint';
+  $('sess-note').textContent = over.length ? '⚠ ' + over.join(' and ') + ' will not fit the break.' : 'The dashed marks are the 40- and 45-minute breaks between films.';
+  document.querySelectorAll('[data-cost]').forEach(el => { const [id,k] = el.dataset.cost.split(':'); const L = D.dishes.find(d => d.id === id).levels[k]; const m = mins(L); el.textContent = (m ? m + ' min' : 'no cooking') + ' · ' + money(price(L)); });
+  document.querySelectorAll('[data-cellar]').forEach(el => { el.textContent = money(D.cellar[el.dataset.cellar].items.reduce((a,i) => a+i[1], 0)); });
+  for (const d of D.dishes){ const L = lv(d); $('now-' + d.id).textContent = L ? (L.note || '') : 'Not on the menu'; $('how-' + d.id).innerHTML = howHtml(d, state.picks[d.id]); }
+  $('now-cellar').textContent = 'Standard drinks each: ' + D.cellar[state.cellar].std;
+  $('paper').innerHTML = docBody(r, false);
+  try { localStorage.setItem(LS, JSON.stringify(state)); } catch(e){}
+}
+
+// ---------- the finished guide ----------
+function docBody(r, pics){
+  const C = D.cellar[state.cellar], ci = Object.keys(D.cellar).indexOf(state.cellar), by = id => D.dishes.find(d => d.id === id);
+  let h = `<h3>${esc(state.name || 'The Feast of the Rings')}</h3><p>All three extended editions in one day, for two, entirely vegan. Press play at 9:00 am, with a 40-minute break after the first film and 45 after the second. Film times are approximate; go by the scene.</p>`;
+  h += `<div class="tablewrap"><table><tr><th>Session</th><th>Hands-on</th><th>What gets made</th></tr>`;
+  for (const s of D.sessions){ const v = r.t[s.id]; if (!v) continue;
+    const what = D.dishes.filter(d => { const L = lv(d); return L && L.t[s.id]; }).map(d => `${esc(d.name)} (${lv(d).t[s.id]})`).join(', ') || 'Board, cooler and table';
+    h += `<tr><td>${esc(s.label)}</td><td class="n">${hm(v)}</td><td>${what}</td></tr>`; }
+  h += `<tr><td><b>Total</b></td><td class="n"><b>${hm(r.total)}</b></td><td>Groceries about ${money(r.food + r.drink)}: food ${money(r.food)}, drinks ${money(r.drink)}</td></tr></table></div>`;
+  for (const m of D.meals){
+    h += `<h3>${m.num ? esc(m.num) + ' · ' : ''}${esc(m.title)} <small style="font-size:14px;color:var(--ink-2)">${esc(m.clock)} · ${esc(m.realm)}</small></h3>`;
+    if (pics) h += `<div class="pics"><img src="${pics[m.id + '-food']}" alt=""><img src="${pics[m.id + '-scene']}" alt=""></div>`;
+    h += `<div class="tablewrap"><table><tr><th>Film</th><th>Clock</th><th>Scene</th><th>Eat</th><th>Drink</th></tr>`;
+    for (const c of D.cues.filter(c => c.meal === m.id)){
+      const eats = c.dishes.map(by).filter(d => lv(d)).map(d => lv(d).serve);
+      let dr = c.drink[ci]; if (dr === '@ent'){ const L = lv(by('ent')); dr = L ? L.serve : 'Water'; }
+      h += `<tr><td class="t">${esc(c.t)}</td><td class="t">${esc(c.clock)}</td><td>${esc(c.scene)}</td><td>${esc(eats.length ? eats.join('; ') : (c.dishes.length ? c.fallback : '—'))}</td><td>${esc(dr)}</td></tr>`;
+    }
+    h += `</table></div>`;
+    for (const d of D.dishes.filter(x => x.meal === m.id)){ const L = lv(d); if (!L) continue;
+      h += `<h4>${esc(L.serve)}</h4>${L.html}`; }   // recipe markup is the page's own content
+  }
+  h += `<h3>Shopping list</h3><div class="tablewrap"><table><tr><th>Food</th><th style="text-align:right">Est.</th></tr>`;
+  for (const [n,p] of [...r.items].sort((a,b) => a[0].localeCompare(b[0]))) h += `<tr><td>${esc(n)}</td><td class="n">${p ? money(p) : ''}</td></tr>`;
+  h += `<tr><td><b>Food</b></td><td class="n"><b>${money(r.food)}</b></td></tr></table></div>`;
+  h += `<div class="tablewrap"><table style="margin-top:12px"><tr><th>${esc(C.label)}</th><th style="text-align:right">Est.</th></tr>`;
+  for (const [n,p] of C.items) h += `<tr><td>${esc(n)}</td><td class="n">${money(p)}</td></tr>`;
+  h += `<tr><td><b>Drinks</b></td><td class="n"><b>${money(r.drink)}</b></td></tr></table></div>`;
+  h += `<p class="note">Costs are rough estimates, not checked prices. Oil, salt, sugar, flour, mustard, soy sauce, vinegar, maple syrup and common spices are assumed to be in the cupboard. Check that bought items are vegan.</p>`;
+  return h;
+}
+function loadPic(name){ return new Promise(res => { const im = new Image(); im.onload = () => { try { const c = document.createElement('canvas'); c.width = 800; c.height = Math.round(800 * im.naturalHeight / im.naturalWidth); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); res([name, c.toDataURL('image/jpeg', 0.8)]); } catch(e){ res([name, '']); } }; im.onerror = () => res([name, '']); im.src = 'img/' + name + '.jpg'; }); }
+async function exportHtml(){
+  let pics = false;
+  if ($('with-pics').checked){ const got = await Promise.all(D.meals.flatMap(m => [loadPic(m.id + '-food'), loadPic(m.id + '-scene')])); if (got.every(g => g[1])) pics = Object.fromEntries(got); }
+  const css = 'body{font-family:Georgia,serif;color:#1c2a22;background:#fff;max-width:820px;margin:24px auto;padding:0 18px;line-height:1.45}h3{font-size:24px;margin:26px 0 8px;border-bottom:1px solid #c9c6b2;padding-bottom:4px;break-after:avoid}h4{font-size:17px;margin:16px 0 4px;break-after:avoid}table{width:100%;border-collapse:collapse;font-size:14px;break-inside:avoid}th,td{text-align:left;padding:5px 8px;border-bottom:1px solid #c9c6b2;vertical-align:top}th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#4b5a50}td.t{white-space:nowrap;color:#a8651c}td.n{text-align:right;white-space:nowrap}ul,ol{margin:4px 0;padding-left:20px;break-inside:avoid}.note{font-size:13px;color:#4b5a50;border-left:2px solid #a8651c;padding-left:9px}.pics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0;break-inside:avoid}.pics img{width:100%}small{font-weight:normal}@page{margin:14mm}';
+  const body = docBody(compute(), pics).replace(/var\(--ink-2\)/g, '#4b5a50');
+  return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc(state.name || 'The Feast of the Rings') + '</title><style>' + css + '</style></head><body>' + body + '</body></html>';
+}
+const slug = s => (s || 'feast').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'feast';
+
+// ---------- saved configurations ----------
+let db = null, saves = [], dbState = 'loading', armed = null;
+function localSaves(){ try { return JSON.parse(localStorage.getItem(LSS) || '{}') || {}; } catch(e){ return {}; } }
+function renderSaves(){
+  const ul = $('saves'); ul.textContent = '';
+  const list = db ? saves : Object.entries(localSaves()).map(([id, v]) => Object.assign({id}, v));
+  list.sort((a,b) => String(b.savedAt || '').localeCompare(String(a.savedAt || '')));
+  for (const s of list){
+    const li = document.createElement('li'), name = document.createElement('span'), small = document.createElement('small');
+    name.textContent = typeof s.name === 'string' && s.name ? s.name : s.id;
+    const when = new Date(s.savedAt); small.textContent = isNaN(when) ? '' : 'Saved ' + when.toLocaleDateString(undefined, {month: 'short', day: 'numeric'});
+    name.appendChild(small);
+    const load = document.createElement('button'); load.className = 'btn'; load.type = 'button'; load.textContent = 'Load';
+    load.onclick = () => { state = clean(s); syncControls(); update(); say('cfg-msg', 'Loaded'); };
+    const del = document.createElement('button'); del.className = 'btn'; del.type = 'button'; del.textContent = armed === s.id ? 'Confirm' : 'Delete';
+    del.onclick = async () => { if (armed !== s.id){ armed = s.id; renderSaves(); return; } armed = null;
+      try { if (db) await db.collection('configs').doc(s.id).delete(); else { const all = localSaves(); delete all[s.id]; localStorage.setItem(LSS, JSON.stringify(all)); renderSaves(); } say('cfg-msg', 'Deleted'); } catch(e){ say('cfg-msg', 'Could not delete that one.'); } };
+    li.append(name, load, del); ul.appendChild(li);
+  }
+  $('saves-note').textContent = dbState === 'loading' ? 'Loading saved configurations…' : dbState === 'slow' ? 'Saved configurations can\'t be reached yet.' : db ? (list.length ? 'Saved with this page, for everyone who can open it.' : 'Nothing saved yet.') : 'Saved in this browser only.';
+}
+function say(id, msg){ const el = $(id); el.textContent = msg; clearTimeout(el._t); el._t = setTimeout(() => { el.textContent = ''; }, 4000); }
+async function saveCfg(){
+  state.name = $('cfg-name').value.trim().slice(0, 40);
+  if (!state.name){ say('cfg-msg', 'Give it a name first.'); $('cfg-name').focus(); return; }
+  const body = {name: state.name, picks: Object.assign({}, state.picks), cellar: state.cellar, price: state.price, savedAt: new Date().toISOString()}, id = slug(state.name);
+  $('cfg-save').disabled = true;
+  try { if (db) await db.collection('configs').doc(id).set(body); else { const all = localSaves(); all[id] = body; localStorage.setItem(LSS, JSON.stringify(all)); renderSaves(); }
+    say('cfg-msg', 'Saved “' + state.name + '”'); update(); }
+  catch(e){ say('cfg-msg', e && e.code === 'invalid_argument' ? 'You can view this page but not save to it.' : 'Could not save. Try again.'); }
+  $('cfg-save').disabled = false;
+}
+
+function start(hot){
+  let stored = null; try { stored = JSON.parse(localStorage.getItem(LS)); } catch(e){}
+  state = clean(hot && hot.picks ? hot : stored);
+  buildControls(); syncControls(); update(); renderSaves();
+  $('pre-easy').onclick = () => { for (const d of D.dishes) state.picks[d.id] = d.levels.easy ? 'easy' : 'full'; syncControls(); update(); };
+  $('pre-full').onclick = () => { for (const d of D.dishes) state.picks[d.id] = 'full'; syncControls(); update(); };
+  $('price').addEventListener('input', e => { const p = Number(e.target.value); if (p >= 50 && p <= 250){ state.price = Math.round(p); update(); } });
+  $('cfg-name').addEventListener('input', e => { state.name = e.target.value.slice(0, 40); });
+  $('cfg-name').addEventListener('change', update);
+  $('cfg-save').onclick = saveCfg;
+  if (window.claude && window.claude.hot && window.claude.hot.snapshot) window.claude.hot.snapshot(() => JSON.parse(JSON.stringify(state)));
+  const use = window.claude && window.claude.use ? n => window.claude.use(n).catch(() => null) : () => Promise.resolve(null);
+  const slow = setTimeout(() => { if (dbState === 'loading'){ dbState = 'slow'; renderSaves(); } }, 10000);
+  use('db').then(d => {
+    if (!d){ clearTimeout(slow); dbState = 'local'; renderSaves(); return; }
+    db = d;
+    db.collection('configs').onSnapshot(snap => {
+      saves = snap.docs.map(x => Object.assign({id: x.id}, x.data() || {}));
+      if (!snap.metadata.fromCache){ clearTimeout(slow); dbState = 'ok'; } else if (dbState === 'loading' && saves.length) dbState = 'ok';
+      renderSaves();
+    }, () => { clearTimeout(slow); db = null; dbState = 'local'; renderSaves(); });
+  });
+  use('downloads').then(dl => {
+    if (!dl && window.claude) return;          // inside Claude without the capability: no way to save
+    const b = $('dl'); b.hidden = false;
+    b.onclick = async () => { b.disabled = true; say('dl-msg', 'Preparing…');
+      try { const html = await exportHtml(), name = 'feast-of-the-rings-' + slug(state.name) + '.html';
+        if (dl) await dl.save({filename: name, data: html});
+        else { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([html], {type: 'text/html'})); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 10000); }
+        say('dl-msg', 'Saved'); }
+      catch(e){ say('dl-msg', e && e.code === 'declined' ? 'Not saved.' : e && e.code === 'rate_limited' ? 'One moment, then try again.' : 'This view can\'t save files.'); }
+      b.disabled = false; };
+  });
+}
+if (window.claude && window.claude.hot && window.claude.hot.ready) window.claude.hot.ready(start); else start((window.claude && window.claude.hot && window.claude.hot.data) || {});
+</script>
+</body></html>
