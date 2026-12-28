@@ -97,10 +97,47 @@ aside{position:sticky;top:12px;display:grid;gap:14px}
 #tip ul,#tip ol,.how ul,.how ol{margin:4px 0;padding-left:19px}
 #tip .note,.how .note{font-size:13px;color:var(--ink-2);border-left:2px solid var(--ale);padding-left:9px;margin-top:6px}
 #tip .buy,.how .buy{font-size:13px;color:var(--ink-2);margin:8px 0 0}
+#tip .do{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--moss);margin:8px 0 0}
 .how{grid-column:1/-1;font-size:14px}
 .how summary{cursor:pointer;color:var(--ale);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
 .how>div{padding:8px 0 2px;max-width:62ch}
 #linkrow[hidden]{display:none!important}
+#tl{margin-top:20px}
+.tl-head{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-bottom:8px}
+.tl-head h2{font-size:26px}
+.tl-head .hint{flex:1 1 260px}
+.seg{display:flex;gap:6px}
+.seg .opt{flex:0 0 auto}
+.seg label{padding:5px 11px}
+.tl-scroll{overflow-x:auto;background:var(--card);border:1px solid var(--line);padding:12px 12px 14px}
+.tl-row{display:flex;gap:10px;align-items:stretch;width:max-content}
+.tl-film{display:grid;grid-template-rows:auto 1fr;gap:8px}
+.tl-fh{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ground);background:var(--ink-2);padding:3px 9px;position:sticky;left:0;white-space:nowrap}
+.tl-cols{display:flex;gap:0}
+.tl-col{width:158px;padding:0 8px 2px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
+.tl-col.thin{width:112px}
+.tl-t{font-size:12.5px;color:var(--ale)}
+.tl-s{font-size:13.5px;font-weight:700;line-height:1.2;min-height:2.4em}
+.tl-d{font-size:12px;color:var(--ink-2);margin-top:auto;padding-top:4px;border-top:1px dashed var(--line);line-height:1.25}
+.chip{display:block;width:100%;text-align:left;font:inherit;font-size:12.5px;line-height:1.2;padding:4px 7px;border-radius:3px;cursor:pointer;border:1px solid var(--moss);background:var(--moss);color:var(--ground)}
+.chip small{display:block;font-size:11px;opacity:.85;font-family:"IBM Plex Mono",monospace}
+.chip.off{background:transparent;color:var(--ink-2);border:1px dashed var(--ink-2)}
+.chip.off:hover{color:var(--ink);border-color:var(--ink)}
+.chip.again{opacity:.72}
+.tl-int{width:128px;background:var(--ground-2);padding:8px 10px;display:flex;flex-direction:column;gap:3px;font-size:12.5px}
+.tl-int b{font-family:"IM Fell English",Georgia,serif;font-weight:400;font-size:18px}
+.tl-int .bad{color:var(--ember);font-weight:700}
+.tl-sess{display:grid;gap:6px;align-content:start;padding:0 10px 0 0;border-right:1px solid var(--line)}
+.tl-sess.zero{opacity:.55}
+.tl-bar{display:flex;height:44px;position:relative;background:var(--ground-2);border-radius:3px;min-width:150px}
+.blk{flex:0 0 auto;height:100%;border:0;border-right:2px solid var(--card);background:var(--bar);color:#fff;font:inherit;font-size:11.5px;line-height:1.15;padding:0 5px;text-align:left;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;cursor:pointer}
+.blk:first-child{border-radius:3px 0 0 3px}
+.blk.ovh{background:var(--ink-2);cursor:default}
+.blk:hover:not(.ovh){filter:brightness(1.12)}
+.tl-lim{position:absolute;top:-5px;bottom:-5px;width:0;border-left:2px dashed var(--ember)}
+.tl-ghosts{display:flex;flex-wrap:wrap;gap:4px;max-width:max(100%,300px)}
+.tl-ghosts .chip{width:auto}
+.tl-play{align-self:center;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);writing-mode:vertical-rl;transform:rotate(180deg);padding:4px 0}
 .toast{font-size:13.5px;color:var(--moss);min-height:1.2em;margin:0}
 </style>
 </head><body>
@@ -116,6 +153,18 @@ aside{position:sticky;top:12px;display:grid;gap:14px}
     <a class="btn" id="pre-full" href="#from-scratch">Everything from scratch</a>
   </div>
 </header>
+
+<section id="tl" aria-label="Timeline">
+  <div class="tl-head">
+    <h2>Timeline</h2>
+    <div class="seg" role="radiogroup" aria-label="Timeline shows">
+      <span class="opt"><input type="radio" name="tlmode" id="tl-eat" value="eat" checked><label for="tl-eat"><b>When it is eaten</b></label></span>
+      <span class="opt"><input type="radio" name="tlmode" id="tl-cook" value="cook"><label for="tl-cook"><b>When it is cooked</b></label></span>
+    </div>
+    <p class="hint" id="tl-hint"></p>
+  </div>
+  <div class="tl-scroll" id="tl-body"></div>
+</section>
 
 <div class="layout">
   <main id="meals"></main>
@@ -228,7 +277,7 @@ function buildControls(){
     Object.keys(D.cellar).map(k => `<div class="opt" data-c="${k}"><input type="radio" name="cellar" id="c-${k}" value="${k}"><label for="c-${k}"><b>${esc(D.cellar[k].label)}</b><span>${esc(D.cellar[k].blurb)} · <span class="mono" data-cellar="${k}"></span></span></label></div>`).join('')}</div></div>`;
   main.appendChild(cel);
   const tip = document.createElement('div'); tip.id = 'tip'; tip.hidden = true; tip.setAttribute('role', 'tooltip'); document.body.appendChild(tip);
-  const show = o => { tip.innerHTML = o.dataset.c ? cellarHtml(o.dataset.c) : howHtml(D.dishes.find(d => d.id === o.dataset.d), o.dataset.k); tip.hidden = false;
+  const show = o => { tip.innerHTML = (o.dataset.c ? cellarHtml(o.dataset.c) : howHtml(D.dishes.find(d => d.id === o.dataset.d), o.dataset.k)) + (o.dataset.do ? `<p class="do">${esc(o.dataset.do)}</p>` : ''); tip.hidden = false;
     const r = o.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
     let left = Math.max(12, Math.min(r.left, innerWidth - w - 12)), top = r.bottom + 8;
     if (top + h > innerHeight - 12) top = r.top - h - 8;
@@ -237,10 +286,15 @@ function buildControls(){
       left = r.left - w - 10 >= 12 ? r.left - w - 10 : (r.right + 10 + w <= innerWidth - 12 ? r.right + 10 : left); }
     tip.style.left = left + 'px'; tip.style.top = top + 'px'; };
   const hide = () => { tip.hidden = true; };
-  main.addEventListener('pointerover', e => { if (e.pointerType === 'touch') return; const o = e.target.closest('.opt'); if (o) show(o); });
-  main.addEventListener('pointerout', e => { const o = e.target.closest('.opt'); if (o && !o.contains(e.relatedTarget)) hide(); });
-  main.addEventListener('focusin', e => { const o = e.target.closest('.opt'); if (o && e.target.matches(':focus-visible')) show(o); });
-  main.addEventListener('focusout', hide);
+  const TIPS = '.opt[data-d],.opt[data-c],.chip,.blk[data-d]';
+  for (const root of [main, $('tl-body')]){
+    root.addEventListener('pointerover', e => { if (e.pointerType === 'touch') return; const o = e.target.closest(TIPS); if (o) show(o); });
+    root.addEventListener('pointerout', e => { const o = e.target.closest(TIPS); if (o && !o.contains(e.relatedTarget)) hide(); });
+    root.addEventListener('focusin', e => { const o = e.target.closest(TIPS); if (o && e.target.matches(':focus-visible')) show(o); });
+    root.addEventListener('focusout', hide);
+    root.addEventListener('scroll', hide, {passive: true});
+  }
+  hideTip = hide;
   addEventListener('scroll', hide, {passive: true});
   main.addEventListener('change', e => {
     const el = e.target; if (el.type !== 'radio') return;
@@ -256,6 +310,60 @@ function howHtml(d, k){            // recipe markup is the page's own content
 }
 function cellarHtml(k){ const C = D.cellar[k];
   return `<b class="tt">${esc(C.label)}</b><div class="meta">${esc(C.blurb)} · standard drinks each: ${esc(C.std)}</div><ul>${C.items.map(i => `<li>${esc(i[0])} <span class="mono">${money(i[1])}</span></li>`).join('')}</ul>`;
+}
+let tlMode = 'eat', hideTip = () => {};
+const FILMS = [['I · The Fellowship of the Ring', '9:00 am – 12:35 pm', ['m1','m2','m3']], ['II · The Two Towers', '1:15 – 4:57 pm', ['m4','m5']], ['III · The Return of the King', '5:42 – 9:47 pm', ['m6','m7','m8']]];
+const order = d => ['skip'].concat(['easy','full'].filter(k => d.levels[k]));
+const nextLevel = d => { const o = order(d); return o[(o.indexOf(state.picks[d.id]) + 1) % o.length]; };
+function chipAttrs(d){            // what hovering shows and what a click does
+  const cur = state.picks[d.id], nx = nextLevel(d), showK = cur === 'skip' ? nx : cur;
+  const act = cur === 'skip' ? 'Click to add it' : nx === 'skip' ? 'Click to take it off the menu' : 'Click to switch to ' + d.levels[nx].label.toLowerCase();
+  return `data-d="${d.id}" data-k="${showK}" data-do="${esc(act)}"`;
+}
+function renderTimeline(r){
+  const body = $('tl-body'), by = id => D.dishes.find(d => d.id === id), ci = Object.keys(D.cellar).indexOf(state.cellar);
+  const focusKey = document.activeElement && body.contains(document.activeElement) ? document.activeElement.dataset.key : null;
+  const fit = s => s.limit ? `<span class="${r.t[s.id] > s.limit ? 'bad' : ''}">${r.t[s.id]} of ${s.limit} min cooking</span>` : `<span>${r.t[s.id]} min cooking</span>`;
+  const S = Object.fromEntries(D.sessions.map(s => [s.id, s]));
+  let h = '<div class="tl-row">';
+  if (tlMode === 'eat'){
+    $('tl-hint').textContent = 'Every eating scene in order. Solid dishes are on the menu; dashed ones are not. Click a dish to add, switch or remove it.';
+    const seen = new Set();
+    h += `<div class="tl-int"><b>Before play</b><span>8:00 – 9:00 am</span>${fit(S.am)}</div>`;
+    FILMS.forEach(([title, clock, meals], fi) => {
+      h += `<div class="tl-film"><div class="tl-fh">${esc(title)} · ${esc(clock)}</div><div class="tl-cols">`;
+      D.cues.forEach((c, i) => { if (!meals.includes(c.meal)) return;
+        let dr = c.drink[ci]; const ids = dr === '@ent' ? ['ent', 'ent_s'] : c.dishes;
+        if (dr === '@ent'){ const on = ids.map(by).filter(d => lv(d)); dr = on.length ? on.map(d => lv(d).serve).join('; ') : 'Water'; }
+        const chips = dr !== c.drink[ci] && c.drink[ci] === '@ent' ? ids : ids;
+        h += `<div class="tl-col${chips.length ? '' : ' thin'}"><div class="tl-t mono">${esc(c.clock)}</div><div class="tl-s">${esc(c.scene)}</div>`;
+        for (const id of chips){ const d = by(id), L = lv(d), again = seen.has(id); seen.add(id); const m = L ? mins(L) : 0;
+          h += `<button type="button" class="chip${L ? '' : ' off'}${again ? ' again' : ''}" data-key="${i}:${id}" ${chipAttrs(d)}>${L ? '' : '+ '}${esc(d.name)}${again ? ' (again)' : ''}${L && !again ? `<small>${esc(L.label)} · ${m ? m + ' min' : 'no cooking'}</small>` : ''}</button>`; }
+        h += `<div class="tl-d">${esc(dr)}</div></div>`;
+      });
+      h += '</div></div>';
+      if (fi < 2){ const s = S[fi ? 'i2' : 'i1']; h += `<div class="tl-int"><b>${esc(s.label)}</b><span>${fi ? '4:57 – 5:42 pm' : '12:35 – 1:15 pm'}</span>${fit(s)}</div>`; }
+    });
+  } else {
+    $('tl-hint').textContent = 'Hands-on cooking in each session, to scale. Click a block to switch or remove that dish; dashed dishes underneath would add the time shown.';
+    const PX = 5;
+    D.sessions.forEach(s => {
+      const v = r.t[s.id], blocks = D.dishes.filter(d => lv(d) && lv(d).t[s.id]), ghosts = D.dishes.filter(d => !lv(d) && d.levels[nextLevel(d)].t[s.id]);
+      const ov = (D.over[s.id] || 0) + (v > 0 && D.overIf[s.id] && blocks.length ? D.overIf[s.id] : 0);
+      const span = Math.max(v, s.limit || 0, 30);
+      h += `<div class="tl-sess${v ? '' : ' zero'}"><div class="tl-fh">${esc(s.label)} · ${v ? hm(v) + ' hands-on' : 'nothing to do'}${s.limit ? ' · ' + s.limit + '-minute break' : ''}</div><div class="tl-bar" style="width:${span * PX}px">`;
+      for (const d of blocks){ const m = lv(d).t[s.id]; h += `<button type="button" class="blk" style="width:${Math.max(m * PX, 6)}px" data-key="${s.id}:${d.id}" ${chipAttrs(d)} aria-label="${esc(d.name)}, ${m} minutes">${m * PX >= 44 ? esc(d.name) + '<br>' + m + ' min' : ''}</button>`; }
+      if (ov) h += `<span class="blk ovh" style="width:${ov * PX}px" title="Board, cooler, flasks and carrying: ${ov} min">${ov * PX >= 60 ? 'Setting out<br>' + ov + ' min' : ''}</span>`;
+      if (s.limit) h += `<span class="tl-lim" style="left:${s.limit * PX}px"></span>`;
+      h += `</div><div class="tl-ghosts">`;
+      for (const d of ghosts){ const m = d.levels[nextLevel(d)].t[s.id]; h += `<button type="button" class="chip off" data-key="${s.id}:${d.id}" ${chipAttrs(d)}>+ ${esc(d.name)} · ${m} min</button>`; }
+      h += '</div></div>';
+      if (s.id === 'am' || s.id === 'i1') h += `<div class="tl-play">${s.id === 'am' ? 'Film I' : 'Film II'}</div>`;
+    });
+    h += '<div class="tl-play">Film III</div>';
+  }
+  body.innerHTML = h + '</div>';
+  if (focusKey){ const el = body.querySelector(`[data-key="${focusKey}"]`); if (el) el.focus({preventScroll: true}); }
 }
 function syncControls(){
   for (const d of D.dishes){ const el = $(`p-${d.id}-${state.picks[d.id]}`); if (el) el.checked = true; }
@@ -288,6 +396,7 @@ function update(){
   if (!rows.some(x => x[2])) rows.push(['Your picks', r, true]);
   for (const [name, c, on] of rows){ const tr = document.createElement('tr'); if (on) tr.className = 'on';
     tr.innerHTML = `<td>${esc(name)}${on && name !== 'Your picks' ? ' (yours)' : ''}</td><td class="mono">${hm(c.total)}</td><td class="mono">${money(c.food + c.drink)}</td>`; cmp.appendChild(tr); }
+  renderTimeline(r);
   $('paper').innerHTML = docBody(r, false);
   const on = presetOf(state.picks); for (const k of Object.keys(PRESETS)) $('pre-' + k).classList.toggle('on', k === on);
   if (STANDALONE) try { history.replaceState(null, '', currentLink()); } catch(e){}
@@ -405,6 +514,9 @@ function start(hot){
   $('cfg-name').addEventListener('input', e => { state.name = e.target.value.slice(0, 40); });
   $('cfg-name').addEventListener('change', update);
   $('cfg-save').onclick = saveCfg;
+  $('tl-body').addEventListener('click', e => { const b = e.target.closest('button[data-d]'); if (!b) return;
+    const d = D.dishes.find(x => x.id === b.dataset.d); state.picks[d.id] = nextLevel(d); hideTip(); syncControls(); update(); });
+  for (const el of document.querySelectorAll('input[name="tlmode"]')) el.addEventListener('change', () => { tlMode = el.value; hideTip(); update(); });
   if (linked && !linked.preset) say('cfg-msg', 'Loaded the menu from this link');
   if (STANDALONE){ $('linkrow').hidden = false;
     $('cfg-link').onclick = async () => { state.name = $('cfg-name').value.trim().slice(0, 40); const url = menuLink();
