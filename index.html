@@ -109,6 +109,19 @@ aside{position:sticky;top:12px;display:grid;gap:14px}
 .tl-head h2{font-size:26px}
 .tl-head .hint{flex:1 1 260px}
 .seg{display:flex;gap:6px}
+.startat{font-size:14px;color:var(--ink-2);display:inline-flex;gap:8px;align-items:center}.startat[hidden]{display:none}
+.startat input{font:inherit;font-family:"IBM Plex Mono",monospace;font-size:13px;padding:4px 6px;border:1px solid var(--line);border-radius:3px;background:var(--card);color:var(--ink)}
+#glance{margin-top:26px}#glance h2{font-size:26px;margin:0 0 10px}
+.glance{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.gcard{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--moss);padding:14px 16px 12px}
+.gcard h3{font-family:"IM Fell English",Georgia,serif;font-weight:400;font-size:22px;line-height:1.1;margin:0}.gcard h3 i{color:var(--accent,#a8651c);margin-right:8px}
+.gcard .when{font-size:12px;color:var(--ink-2);margin:3px 0 4px}
+.gcard h4{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);font-weight:700;margin:12px 0 3px;display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding-bottom:2px}
+.gcard h4 span{letter-spacing:0;text-transform:none;font-weight:400;font-family:"IBM Plex Mono",monospace;font-size:11px}
+.gcard ul{list-style:none;margin:0;padding:0}.gcard li{display:flex;justify-content:space-between;gap:10px;font-size:14.5px;padding:1.5px 0}
+.gcard li small{color:var(--ink-2);font-size:12px;white-space:nowrap}.gcard li.none{color:var(--ink-2);font-style:italic}
+.gcard .dr{font-size:12.5px;color:var(--ink-2);margin:3px 0 0}
+.gcard .foot{margin-top:12px;padding-top:8px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink-2)}
 .seg .opt{flex:0 0 auto}
 .seg label{padding:5px 11px}
 .tl-scroll{overflow-x:auto;background:var(--card);border:1px solid var(--line);padding:12px 12px 14px}
@@ -239,11 +252,21 @@ aside{position:sticky;top:12px;display:grid;gap:14px}
       <span class="opt"><input type="radio" name="tlmode" id="tl-eat" value="eat" checked><label for="tl-eat"><b>When it is eaten</b></label></span>
       <span class="opt"><input type="radio" name="tlmode" id="tl-cook" value="cook"><label for="tl-cook"><b>When it is cooked</b></label></span>
     </div>
+    <div class="seg" role="radiogroup" aria-label="Spread over">
+      <span class="opt"><input type="radio" name="days" id="days-1" value="1" checked><label for="days-1"><b>One day</b></label></span>
+      <span class="opt"><input type="radio" name="days" id="days-3" value="3"><label for="days-3"><b>Three days</b></label></span>
+    </div>
+    <label class="startat" id="startat" for="start" hidden>Films start at <input id="start" type="time" value="18:00" step="300"></label>
     <p class="hint" id="tl-hint"></p>
     <div class="tl-nav"><button class="btn" type="button" id="tl-prev" aria-label="Earlier in the day">←</button><button class="btn" type="button" id="tl-next" aria-label="Later in the day">→</button></div>
   </div>
   <div class="tl-scroll" id="tl-body" tabindex="0" aria-label="The day, scene by scene. Use the arrow keys to move along it."></div>
   <div class="tl-mini" id="tl-mini" aria-hidden="true"><div class="mini-sky" id="mini-sky"></div><div class="mini-dots" id="mini-dots"></div><div class="mini-win" id="mini-win"></div></div>
+</section>
+
+<section id="glance" aria-label="The menu at a glance">
+  <h2>The menu at a glance</h2>
+  <div class="glance" id="glance-body"></div>
 </section>
 
 <div class="layout">
@@ -297,7 +320,7 @@ const hm = m => m >= 60 ? Math.floor(m/60) + ' h ' + String(m%60).padStart(2,'0'
 const LEVELS = ['skip','easy','full'];
 const PRESETS = {easy: d => d.screen ? 'skip' : (d.levels.easy ? 'easy' : 'full'), snack: d => d.screen ? 'full' : 'skip', full: d => d.screen ? 'skip' : 'full'};
 const PRESET_NAMES = {easy: 'Everything easy', snack: 'As seen on screen', full: 'Everything from scratch'};
-const defaults = () => ({picks: Object.fromEntries(D.dishes.map(d => [d.id, PRESETS.easy(d)])), cellar: 'short', price: 100, name: ''});
+const defaults = () => ({picks: Object.fromEntries(D.dishes.map(d => [d.id, PRESETS.easy(d)])), cellar: 'short', price: 100, name: '', days: 1, start: 1080});
 let state = defaults();
 const LS = 'feast-builder-current', LSS = 'feast-builder-saves';
 
@@ -310,6 +333,8 @@ function clean(raw){            // accept only known dishes, levels and ranges; 
   if (typeof raw.cellar === 'string' && Object.prototype.hasOwnProperty.call(D.cellar, raw.cellar)) s.cellar = raw.cellar;
   const p = Number(raw.price); if (p >= 50 && p <= 250) s.price = Math.round(p);
   if (typeof raw.name === 'string') s.name = raw.name.slice(0, 40);
+  if (Number(raw.days) === 3) s.days = 3;
+  const st = Number(raw.start); if (Number.isInteger(st) && st >= 0 && st < 1440) s.start = st;
   return s;
 }
 const lv = d => state.picks[d.id] === 'skip' ? null : d.levels[state.picks[d.id]];
@@ -317,6 +342,20 @@ const lvIn = (picks, d) => picks[d.id] === 'skip' ? null : d.levels[picks[d.id]]
 const mins = L => Object.values(L.t).reduce((a,b) => a+b, 0);
 const price = L => L.items.reduce((a,i) => a+i[1], 0);
 const money = n => '$' + Math.round(n * state.price / 100);
+
+// ---------- one day or three ----------
+const FILM_LEN = [215, 222, 245], DAY = ['Day one', 'Day two', 'Day three'], FILM_OF = {m1: 0, m2: 0, m3: 0, m4: 1, m5: 1, m6: 2, m7: 2, m8: 2};
+const SESS3 = {d3: 'Three days ahead', d2: 'Two days ahead', d1: 'The eve of day one', am: 'Day one, before play', i1: 'Day two, before play', i2: 'Day three, before play'};
+const sessions = () => state.days === 3 ? D.sessions.map(s => ({id: s.id, label: SESS3[s.id], limit: null})) : D.sessions;
+const hhmm = (min, ap) => { min = ((Math.round(min) % 1440) + 1440) % 1440; const h = Math.floor(min / 60), m = min % 60; return ((h + 11) % 12 + 1) + ':' + String(m).padStart(2, '0') + (ap === false ? '' : h < 12 ? ' am' : ' pm'); };
+const span = (a, b) => { const am = t => ((Math.round(t) % 1440) + 1440) % 1440 < 720; return hhmm(a, am(a) !== am(b)) + ' – ' + hhmm(b); };
+const filmMin = c => { const [h, m] = c.t.replace('~', '').split(':').map(Number); return h * 60 + m; };
+function cueClock(c, ap){ const fi = FILM_OF[c.meal];
+  if (state.days === 3) return hhmm(state.start + filmMin(c), ap);
+  const hh = Number(c.clock.split(':')[0]); return c.clock + (ap === false ? '' : fi || hh === 12 ? ' pm' : ' am'); }
+function mealClock(m){ if (state.days !== 3) return m.clock; const ts = D.cues.filter(c => c.meal === m.id).map(filmMin);
+  return DAY[FILM_OF[m.id]] + ' · ' + span(state.start + Math.min(...ts), state.start + Math.max(...ts)); }
+const filmClock = fi => state.days === 3 ? DAY[fi] + ' · ' + span(state.start, state.start + FILM_LEN[fi]) : FILMS[fi][1];
 
 function compute(picks){
   picks = picks || state.picks;
@@ -336,7 +375,7 @@ function buildControls(){
   const main = $('meals'); main.textContent = '';
   for (const m of D.meals){
     const sec = document.createElement('section'); sec.className = 'meal';
-    sec.innerHTML = `<div class="mhead"><div><div class="num">${m.num ? 'Meal ' + esc(m.num) + ' · ' : ''}${esc(m.clock)}</div><h2>${esc(m.title)}</h2><div class="hint">${esc(m.realm)}</div></div><img src="img/${m.id}-food.jpg" alt="" width="1099" height="825" loading="lazy"></div>`;
+    sec.innerHTML = `<div class="mhead"><div><div class="num">${m.num ? 'Meal ' + esc(m.num) + ' · ' : ''}<span id="mc-${m.id}">${esc(m.clock)}</span></div><h2>${esc(m.title)}</h2><div class="hint">${esc(m.realm)}</div></div><img src="img/${m.id}-food.jpg" alt="" width="1099" height="825" loading="lazy"></div>`;
     let slot = null;
     for (const d of D.dishes.filter(x => x.meal === m.id)){
       if (d.slot !== slot){ slot = d.slot; const n = D.dishes.filter(x => x.slot === slot).length, h = document.createElement('div'); h.className = 'slot-h';
@@ -404,32 +443,32 @@ function renderTimeline(r){
   const body = $('tl-body'), by = id => D.dishes.find(d => d.id === id), ci = Object.keys(D.cellar).indexOf(state.cellar);
   const focusKey = document.activeElement && body.contains(document.activeElement) ? document.activeElement.dataset.key : null;
   const fit = s => s.limit ? `<span class="${r.t[s.id] > s.limit ? 'bad' : ''}">${r.t[s.id]} of ${s.limit} min cooking</span>` : `<span>${r.t[s.id]} min cooking</span>`;
-  const S = Object.fromEntries(D.sessions.map(s => [s.id, s]));
+  const S = Object.fromEntries(sessions().map(s => [s.id, s])), before = 'before ' + hhmm(state.start);
   let h = '<div class="tl-row">';
   if (tlMode === 'eat'){
-    $('tl-hint').textContent = 'The day as a road, dawn to night. Drag or use the arrows to travel; click a dish to add, switch or remove it.';
+    $('tl-hint').textContent = (state.days === 3 ? 'Three sittings along one road. ' : 'The day as a road, dawn to night. ') + 'Drag or use the arrows to travel; click a dish to add, switch or remove it.';
     const seen = new Set(), M = Object.fromEntries(D.meals.map(m => [m.id, m]));
     const camp = (s, when, t) => { const over = s.limit && r.t[s.id] > s.limit;
-      return `<div class="col camp-col" data-t="${t}"><div class="lane"><div class="lane-t mono"><b>${when}</b></div><h3 class="lane-s">${esc(s.label === 'The morning' ? 'Before play' : s.label)}</h3></div><div class="camp"><div class="meter${over ? ' bad' : ''}"><i style="width:${Math.min(100, r.t[s.id] / (s.limit || 60) * 100).toFixed(0)}%"></i></div><div class="camp-n${over ? ' bad' : ''}">${r.t[s.id]}${s.limit ? ' of ' + s.limit : ''} min of cooking</div></div></div>`; };
-    h = '<div class="trk" id="trk"><div class="pano" id="pano" aria-hidden="true"></div>' + camp(S.am, '8:00 – 9:00 am', -30);
+      return `<div class="col camp-col" data-t="${t}"><div class="lane"><div class="lane-t mono"><b>${when}</b></div><h3 class="lane-s">${esc(state.days === 3 ? DAY[['am', 'i1', 'i2'].indexOf(s.id)] : s.label === 'The morning' ? 'Before play' : s.label)}</h3></div><div class="camp"><div class="meter${over ? ' bad' : ''}"><i style="width:${Math.min(100, r.t[s.id] / (s.limit || 60) * 100).toFixed(0)}%"></i></div><div class="camp-n${over ? ' bad' : ''}">${r.t[s.id]}${s.limit ? ' of ' + s.limit : ''} min of cooking</div></div></div>`; };
+    h = '<div class="trk" id="trk"><div class="pano" id="pano" aria-hidden="true"></div>' + camp(S.am, state.days === 3 ? before : '8:00 – 9:00 am', -30);
     let lastMeal = null;
     FILMS.forEach(([title, clock, meals], fi) => {
       const [num, name] = title.split(' · ');
-      h += `<div class="film"><div class="ribbon"><i>${esc(num)}</i>${esc(name)}<small>${esc(clock)}</small></div><div class="film-cards">`;
+      h += `<div class="film"><div class="ribbon"><i>${esc(num)}</i>${esc(name)}<small>${esc(filmClock(fi))}</small></div><div class="film-cards">`;
       D.cues.forEach((c, i) => { if (!meals.includes(c.meal)) return;
         let dr = c.drink[ci]; const ids = dr === '@ent' ? ['ent', 'ent_s'] : c.dishes;
         if (dr === '@ent'){ const on = ids.map(by).filter(d => lv(d)); dr = on.length ? on.map(d => lv(d).serve).join('; ') : 'Water'; }
         const feat = c.meal !== lastMeal; lastMeal = c.meal;
         const has = ids.some(id => lv(by(id))), [hh, mm] = c.clock.split(':').map(Number), t = (hh + (fi && hh < 12 ? 12 : 0)) * 60 + mm - 540, m = M[c.meal];
         h += `<article class="col s${feat ? ' feat' : ids.length ? '' : ' thin'}${has ? ' has' : ''}" data-t="${t}" data-i="${i}" data-meal="${c.meal}">`;
-        h += `<div class="lane"><div class="lane-t mono"><b>${esc(c.clock)} ${fi || hh === 12 ? 'pm' : 'am'}</b><span>${esc(num)} · ${esc(c.t.replace('~', ''))}</span></div><h3 class="lane-s" title="${esc(c.scene)}">${esc(c.scene)}</h3></div><div class="sc">`;
+        h += `<div class="lane"><div class="lane-t mono"><b>${esc(cueClock(c))}</b><span>${esc(num)} · ${esc(c.t.replace('~', ''))}</span></div><h3 class="lane-s" title="${esc(c.scene)}">${esc(c.scene)}</h3></div><div class="sc">`;
         if (feat) h += `<div class="pics"><img src="img/${c.meal}-scene.jpg" alt="${esc(m.title)}: the place" loading="lazy" draggable="false"><img src="img/${c.meal}-food.jpg" alt="${esc(m.title)}: the food" loading="lazy" draggable="false"></div><div class="sc-meal">${m.num ? 'Meal ' + esc(m.num) + ' · ' : ''}${esc(m.title)}</div>`;
         for (const id of ids){ const d = by(id), L = lv(d), again = seen.has(id); seen.add(id); const mn = L ? mins(L) : 0;
           h += `<button type="button" class="chip${L ? '' : ' off'}${again ? ' again' : ''}" data-key="${i}:${id}" ${chipAttrs(d)}>${L ? '' : '+ '}${esc(d.name)}${again ? ' (again)' : ''}${L && !again ? `<small>${esc(L.label)} · ${mn ? mn + ' min' : 'no cooking'}</small>` : ''}</button>`; }
         h += `<div class="sc-drink">${esc(dr)}</div></div></article>`;
       });
       h += '</div></div>';
-      if (fi < 2) h += camp(S[fi ? 'i2' : 'i1'], fi ? '4:57 – 5:42 pm' : '12:35 – 1:15 pm', fi ? 499 : 235);
+      if (fi < 2) h += camp(S[fi ? 'i2' : 'i1'], state.days === 3 ? before : fi ? '4:57 – 5:42 pm' : '12:35 – 1:15 pm', fi ? 499 : 235);
     });
     h += '</div>'; body.className = 'tl-scroll stage'; body.innerHTML = h; $('tl-mini').hidden = false;
     paintStage();
@@ -439,7 +478,7 @@ function renderTimeline(r){
     body.className = 'tl-scroll'; $('tl-mini').hidden = true;
     $('tl-hint').textContent = 'Hands-on cooking in each session, to scale. Click a block to switch or remove that dish; dashed dishes underneath would add the time shown.';
     const PX = 5;
-    D.sessions.forEach(s => {
+    sessions().forEach(s => {
       const v = r.t[s.id], blocks = D.dishes.filter(d => lv(d) && lv(d).t[s.id]), ghosts = D.dishes.filter(d => !lv(d) && d.levels[nextLevel(d)].t[s.id]);
       const ov = (D.over[s.id] || 0) + (v > 0 && D.overIf[s.id] && blocks.length ? D.overIf[s.id] : 0);
       const span = Math.max(v, s.limit || 0, 30);
@@ -651,6 +690,8 @@ function syncControls(){
   const c = $('c-' + state.cellar); if (c) c.checked = true;
   if (document.activeElement !== $('price')) $('price').value = state.price;
   if (document.activeElement !== $('cfg-name')) $('cfg-name').value = state.name;
+  $('days-' + state.days).checked = true; $('startat').hidden = state.days !== 3;
+  if (document.activeElement !== $('start')) $('start').value = String(Math.floor(state.start / 60)).padStart(2, '0') + ':' + String(state.start % 60).padStart(2, '0');
 }
 
 function update(){
@@ -660,17 +701,19 @@ function update(){
   $('c-food').textContent = money(r.food); $('c-drink').textContent = money(r.drink);
   const max = Math.max(60, ...Object.values(r.t)); const sess = $('sess'); sess.textContent = '';
   const over = [];
-  for (const s of D.sessions){
+  for (const s of sessions()){
     const v = r.t[s.id], row = document.createElement('div'); row.className = 'srow' + (v ? '' : ' zero');
     row.innerHTML = `<span>${esc(s.label)}</span><span class="track"><span class="fill" style="width:${(v/max*100).toFixed(1)}%"></span>${s.limit ? `<span class="lim" style="left:${(s.limit/max*100).toFixed(1)}%"></span>` : ''}</span><span class="v mono">${v ? v + ' min' : '–'}</span>`;
     sess.appendChild(row); if (s.limit && v > s.limit) over.push(s.label);
   }
   $('sess-note').className = over.length ? 'warn' : 'hint';
-  $('sess-note').textContent = over.length ? '⚠ ' + over.join(' and ') + ' will not fit the break.' : 'The dashed marks are the 40- and 45-minute breaks between films.';
+  $('sess-note').textContent = over.length ? '⚠ ' + over.join(' and ') + ' will not fit the break.' : state.days === 3 ? 'One film a day, so there are no breaks to fit.' : 'The dashed marks are the 40- and 45-minute breaks between films.';
   document.querySelectorAll('[data-cost]').forEach(el => { const [id,k] = el.dataset.cost.split(':'); const L = D.dishes.find(d => d.id === id).levels[k]; const m = mins(L); el.textContent = (m ? m + ' min' : 'no cooking') + ' · ' + money(price(L)); });
   document.querySelectorAll('[data-cellar]').forEach(el => { el.textContent = money(D.cellar[el.dataset.cellar].items.reduce((a,i) => a+i[1], 0)); });
   for (const d of D.dishes){ const L = lv(d); $('now-' + d.id).textContent = L ? (L.note || '') : 'Not on the menu'; $('how-' + d.id).innerHTML = howHtml(d, state.picks[d.id]); }
-  $('now-cellar').textContent = 'Standard drinks each: ' + D.cellar[state.cellar].std;
+  $('now-cellar').textContent = 'Standard drinks each: ' + D.cellar[state.cellar].std + (state.days === 3 ? ', over the three days' : '');
+  for (const m of D.meals) $('mc-' + m.id).textContent = mealClock(m);
+  renderGlance();
   const cmp = $('cmp'); cmp.textContent = '';
   const same = k => D.dishes.every(d => state.picks[d.id] === PRESETS[k](d));
   const rows = Object.keys(PRESETS).map(k => [PRESET_NAMES[k], compute(Object.fromEntries(D.dishes.map(d => [d.id, PRESETS[k](d)]))), same(k)]);
@@ -684,23 +727,39 @@ function update(){
   try { localStorage.setItem(LS, JSON.stringify(state)); } catch(e){}
 }
 
+// ---------- the whole menu, one card a film ----------
+function renderGlance(){
+  const ci = Object.keys(D.cellar).indexOf(state.cellar), by = id => D.dishes.find(d => d.id === id); let h = '';
+  FILMS.forEach(([title, , meals], fi) => { const [num, name] = title.split(' · '), seen = new Set(); let n = 0;
+    h += `<article class="gcard"><h3><i>${esc(num)}</i>${esc(name)}</h3><div class="when mono">${esc(filmClock(fi))}</div>`;
+    for (const m of D.meals.filter(x => meals.includes(x.id))){ const cues = D.cues.filter(c => c.meal === m.id), rows = [], drinks = [];
+      for (const c of cues){ let dr = c.drink[ci]; const ids = dr === '@ent' ? ['ent', 'ent_s'] : c.dishes;
+        for (const id of ids){ const d = by(id), L = lv(d); if (!L || seen.has(id)) continue; seen.add(id); n++; const mn = mins(L);
+          rows.push(`<li><span>${esc(dr === '@ent' ? L.serve : d.name)}</span><small>${esc(L.label)}${mn ? ' · ' + mn + ' min' : ''}</small></li>`); }
+        if (dr !== '@ent' && dr !== '—' && !drinks.includes(dr)) drinks.push(dr); }
+      const last = cues[cues.length - 1], when = cues.length > 1 ? cueClock(cues[0], false) + ' – ' + cueClock(last) : cueClock(last);
+      h += `<h4>${esc(m.title)}<span>${esc(when)}</span></h4><ul>${rows.join('') || '<li class="none">Nothing new to eat</li>'}</ul>${drinks.length ? `<p class="dr">To drink: ${esc(drinks.join(' · '))}</p>` : ''}`; }
+    h += `<div class="foot">${n} ${n === 1 ? 'dish' : 'dishes'} first served in this film</div></article>`; });
+  $('glance-body').innerHTML = h;
+}
+
 // ---------- the finished guide ----------
 function docBody(r, pics){
   const C = D.cellar[state.cellar], ci = Object.keys(D.cellar).indexOf(state.cellar), by = id => D.dishes.find(d => d.id === id);
-  let h = `<h3>${esc(state.name || 'The Feast of the Rings')}</h3><p>All three extended editions in one day, for two, entirely vegan. Press play at 9:00 am, with a 40-minute break after the first film and 45 after the second. Film times are approximate; go by the scene.</p>`;
+  let h = `<h3>${esc(state.name || 'The Feast of the Rings')}</h3><p>${state.days === 3 ? `The three extended editions over three days, one film a day, for two, entirely vegan. Press play at ${hhmm(state.start)} each day.` : 'All three extended editions in one day, for two, entirely vegan. Press play at 9:00 am, with a 40-minute break after the first film and 45 after the second.'} Film times are approximate; go by the scene.</p>`;
   h += `<div class="tablewrap"><table><tr><th>Session</th><th>Hands-on</th><th>What gets made</th></tr>`;
-  for (const s of D.sessions){ const v = r.t[s.id]; if (!v) continue;
+  for (const s of sessions()){ const v = r.t[s.id]; if (!v) continue;
     const what = D.dishes.filter(d => { const L = lv(d); return L && L.t[s.id]; }).map(d => `${esc(d.name)} (${lv(d).t[s.id]})`).join(', ') || 'Board, cooler and table';
     h += `<tr><td>${esc(s.label)}</td><td class="n">${hm(v)}</td><td>${what}</td></tr>`; }
   h += `<tr><td><b>Total</b></td><td class="n"><b>${hm(r.total)}</b></td><td>Groceries about ${money(r.food + r.drink)}: food ${money(r.food)}, drinks ${money(r.drink)}</td></tr></table></div>`;
   for (const m of D.meals){
-    h += `<h3>${m.num ? esc(m.num) + ' · ' : ''}${esc(m.title)} <small style="font-size:14px;color:var(--ink-2)">${esc(m.clock)} · ${esc(m.realm)}</small></h3>`;
+    h += `<h3>${m.num ? esc(m.num) + ' · ' : ''}${esc(m.title)} <small style="font-size:14px;color:var(--ink-2)">${esc(mealClock(m))} · ${esc(m.realm)}</small></h3>`;
     if (pics) h += `<div class="pics"><img src="${pics[m.id + '-food']}" alt=""><img src="${pics[m.id + '-scene']}" alt=""></div>`;
     h += `<div class="tablewrap"><table><tr><th>Film</th><th>Clock</th><th>Scene</th><th>Eat</th><th>Drink</th></tr>`;
     for (const c of D.cues.filter(c => c.meal === m.id)){
       const eats = c.dishes.map(by).filter(d => lv(d)).map(d => lv(d).serve);
       let dr = c.drink[ci]; if (dr === '@ent'){ const L = lv(by('ent')); dr = L ? L.serve : 'Water'; }
-      h += `<tr><td class="t">${esc(c.t)}</td><td class="t">${esc(c.clock)}</td><td>${esc(c.scene)}</td><td>${esc(eats.length ? eats.join('; ') : (c.dishes.length ? c.fallback : '—'))}</td><td>${esc(dr)}</td></tr>`;
+      h += `<tr><td class="t">${esc(c.t)}</td><td class="t">${esc(cueClock(c, false))}</td><td>${esc(c.scene)}</td><td>${esc(eats.length ? eats.join('; ') : (c.dishes.length ? c.fallback : '—'))}</td><td>${esc(dr)}</td></tr>`;
     }
     h += `</table></div>`;
     for (const d of D.dishes.filter(x => x.meal === m.id)){ const L = lv(d); if (!L) continue;
@@ -728,13 +787,14 @@ const STANDALONE = !window.claude;
 function menuLink(){
   const m = D.dishes.filter(d => state.picks[d.id] !== 'skip').map(d => d.id + '~' + state.picks[d.id][0]).join('.');
   const q = new URLSearchParams({m, c: state.cellar, p: String(state.price)}); if (state.name) q.set('n', state.name);
+  if (state.days === 3){ q.set('d', '3'); q.set('s', String(state.start)); }
   return location.origin + location.pathname + '#' + q.toString();
 }
 const HASH_PRESET = {'easy': 'easy', 'on-screen': 'snack', 'from-scratch': 'full'};
 const presetOf = picks => Object.keys(PRESETS).find(k => D.dishes.every(d => picks[d.id] === PRESETS[k](d))) || null;
 function currentLink(){            // the shortest link that reopens exactly this menu
   const k = presetOf(state.picks), d0 = defaults();
-  if (k && !state.name && state.cellar === d0.cellar && state.price === d0.price) return location.origin + location.pathname + '#' + Object.keys(HASH_PRESET).find(h => HASH_PRESET[h] === k);
+  if (k && !state.name && state.cellar === d0.cellar && state.price === d0.price && state.days === 1) return location.origin + location.pathname + '#' + Object.keys(HASH_PRESET).find(h => HASH_PRESET[h] === k);
   return menuLink();
 }
 function applyPreset(k){ for (const d of D.dishes) state.picks[d.id] = PRESETS[k](d); syncControls(); update(); }
@@ -746,7 +806,7 @@ function parseLink(){
   if (!q.has('m')) return null;
   const picks = Object.fromEntries(D.dishes.map(d => [d.id, 'skip']));
   for (const part of q.get('m').split('.')){ const [id, l] = part.split('~'); if (Object.prototype.hasOwnProperty.call(picks, id)) picks[id] = l === 'e' ? 'easy' : l === 'f' ? 'full' : 'skip'; }
-  return {picks, cellar: q.get('c'), price: q.get('p'), name: q.get('n') || ''};
+  return {picks, cellar: q.get('c'), price: q.get('p'), name: q.get('n') || '', days: q.get('d'), start: q.has('s') ? Number(q.get('s')) : undefined};
 }
 const slug = s => (s || 'feast').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'feast';
 
@@ -775,7 +835,7 @@ function say(id, msg){ const el = $(id); el.textContent = msg; clearTimeout(el._
 async function saveCfg(){
   state.name = $('cfg-name').value.trim().slice(0, 40);
   if (!state.name){ say('cfg-msg', 'Give it a name first.'); $('cfg-name').focus(); return; }
-  const body = {name: state.name, picks: Object.assign({}, state.picks), cellar: state.cellar, price: state.price, savedAt: new Date().toISOString()}, id = slug(state.name);
+  const body = {name: state.name, picks: Object.assign({}, state.picks), cellar: state.cellar, price: state.price, days: state.days, start: state.start, savedAt: new Date().toISOString()}, id = slug(state.name);
   $('cfg-save').disabled = true;
   try { if (db) await db.collection('configs').doc(id).set(body); else { const all = localSaves(); all[id] = body; localStorage.setItem(LSS, JSON.stringify(all)); renderSaves(); }
     say('cfg-msg', 'Saved “' + state.name + '”'); update(); }
@@ -799,6 +859,8 @@ function start(hot){
   wireStage();
   $('tl-body').addEventListener('click', e => { const b = e.target.closest('button[data-d]'); if (!b) return;
     const d = D.dishes.find(x => x.id === b.dataset.d); state.picks[d.id] = nextLevel(d); hideTip(); syncControls(); update(); });
+  for (const el of document.querySelectorAll('input[name="days"]')) el.addEventListener('change', () => { state.days = Number(el.value); hideTip(); syncControls(); update(); });
+  $('start').addEventListener('change', () => { const [h, m] = $('start').value.split(':').map(Number); if (Number.isInteger(h) && Number.isInteger(m)){ state.start = h * 60 + m; update(); } });
   for (const el of document.querySelectorAll('input[name="tlmode"]')) el.addEventListener('change', () => { tlMode = el.value; hideTip(); update(); });
   if (linked && !linked.preset) say('cfg-msg', 'Loaded the menu from this link');
   if (STANDALONE){ $('linkrow').hidden = false;
