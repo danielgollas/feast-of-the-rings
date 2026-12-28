@@ -102,7 +102,9 @@ aside{position:sticky;top:12px;display:grid;gap:14px}
 .how summary{cursor:pointer;color:var(--ale);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
 .how>div{padding:8px 0 2px;max-width:62ch}
 #linkrow[hidden]{display:none!important}
-#tl{margin-top:20px}
+#tl{margin-top:20px;margin-inline:calc(50% - var(--vw,100vw) / 2)}
+#tl .tl-head{padding-inline:clamp(16px,3vw,40px)}
+#tl .tl-scroll,#tl .tl-mini{border-left:0;border-right:0;border-radius:0}
 .tl-head{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-bottom:8px}
 .tl-head h2{font-size:26px}
 .tl-head .hint{flex:1 1 260px}
@@ -786,6 +788,7 @@ function start(hot){
   const linked = parseLink();
   state = clean(linked && !linked.preset ? linked : (hot && hot.picks ? hot : stored));
   if (linked && linked.preset) for (const d of D.dishes) state.picks[d.id] = PRESETS[linked.preset](d);
+  const fit = () => document.documentElement.style.setProperty('--vw', document.documentElement.clientWidth + 'px'); fit(); addEventListener('resize', fit);
   buildControls(); syncControls(); update(); renderSaves();
   for (const k of Object.keys(PRESETS)) $('pre-' + k).addEventListener('click', () => applyPreset(k));   // the link's own #name lands in the address bar
   addEventListener('hashchange', () => { const l = parseLink(); if (!l) return; if (l.preset) applyPreset(l.preset); else { state = clean(l); syncControls(); update(); } });
