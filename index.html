@@ -116,31 +116,63 @@ aside{position:sticky;top:12px;display:grid;gap:14px}
 .tl-scroll.stage{padding:0;border-color:#14211b;background:#17261f;cursor:grab;scrollbar-width:thin;border-radius:6px 6px 0 0}
 .tl-scroll.stage.dragging{cursor:grabbing;user-select:none}
 .tl-scroll.stage:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
-.trk{position:relative;display:flex;gap:16px;align-items:flex-start;width:max-content;padding:0 26px 20px;background:linear-gradient(#1b2c25 0,#1b2c25 172px,#17261f 172px,#121e18 100%)}
-.pano{position:absolute;left:0;top:0;height:172px;pointer-events:none}
-.film{position:relative;display:flex;flex-direction:column;align-items:flex-start}
-.ribbon{position:sticky;left:14px;margin-top:12px;height:30px;display:inline-flex;gap:8px;align-items:baseline;white-space:nowrap;background:#fbf7ea;color:#1c2a22;padding:4px 12px 4px 10px;border-radius:2px;box-shadow:0 2px 8px rgba(10,20,16,.28);font-family:"IM Fell English",Georgia,serif;font-size:17px;z-index:3}
-.ribbon i{font-style:italic;color:#a8651c}.ribbon small{font-family:"IBM Plex Mono",monospace;font-size:11px;color:#5a665c}
-.film-cards{display:flex;gap:14px;align-items:flex-start;margin-top:148px}
-.camp-wrap{padding-top:190px}
-.sc,.camp{position:relative;width:196px;background:#fbf7ea;color:#1c2a22;border:1px solid #d8cfb2;border-radius:4px;padding:10px 10px 9px;display:flex;flex-direction:column;gap:5px;box-shadow:0 6px 16px rgba(6,14,10,.35);transition:transform .16s ease,box-shadow .16s ease}
-.sc.thin{width:136px}
+.trk{position:relative;display:flex;gap:14px;align-items:flex-start;width:max-content;padding:0 26px 20px;background:linear-gradient(#1b2c25 0,#1b2c25 214px,#22382e 214px,#22382e 322px,#17261f 322px,#121e18 100%)}
+.pano{position:absolute;left:0;top:0;height:214px;overflow:hidden;pointer-events:none}
+.pano .ly{position:absolute;left:0;top:0;display:block;will-change:transform}
+.film{position:relative;display:flex;flex-direction:column;align-items:flex-start;padding-top:222px}
+.ribbon{position:sticky;left:14px;height:26px;display:inline-flex;gap:9px;align-items:baseline;white-space:nowrap;color:#fbf7ea;background:#22382e;padding:1px 16px 0 2px;font-family:"IM Fell English",Georgia,serif;font-size:18px;z-index:3}
+.ribbon i{font-style:italic;color:#e9b043}.ribbon small{font-family:"IBM Plex Mono",monospace;font-size:11px;color:#b9c2ae}
+.film-cards{display:flex;gap:14px;align-items:flex-start;margin-top:6px}
+.col{position:relative;width:196px;display:flex;flex-direction:column;gap:12px}
+.col.thin{width:136px}.col.feat{width:300px}.camp-col{width:176px;margin-top:254px}
+.col::before{content:"";position:absolute;left:50%;top:-44px;height:44px;border-left:1.5px solid rgba(240,230,200,.4)}
+.col::after{content:"";position:absolute;left:calc(50% - 8px);top:-60px;width:16px;height:16px;border-radius:50%;background:#f5ecd0;border:3px solid #2f5a40;box-sizing:border-box;transition:transform .16s ease}
+.col.has::after{background:#e9b043;border-color:#fbf7ea;box-shadow:0 0 0 4px rgba(233,176,67,.3)}
+.col:hover::after{transform:scale(1.25)}
+.camp-col::after{left:calc(50% - 7px);top:-59px;width:14px;height:14px;border-radius:0;background:#fbf7ea;border-color:#a53e26;transform:rotate(45deg)}
+.camp-col:hover::after{transform:rotate(45deg)}
+.lane{height:58px;padding-top:2px;text-align:center;overflow:hidden}
+.lane-t{display:flex;justify-content:center;gap:9px;font-size:11.5px;color:#b9c2ae;white-space:nowrap}.lane-t b{color:#e9b043;font-weight:500}
+.lane-s{font-family:"IM Fell English",Georgia,serif;font-weight:400;font-size:16.5px;line-height:1.1;color:#fbf7ea;margin:4px 0 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sc,.camp{position:relative;background:#fbf7ea;color:#1c2a22;border:1px solid #d8cfb2;border-radius:4px;padding:10px 10px 9px;display:flex;flex-direction:column;gap:5px;box-shadow:0 6px 16px rgba(6,14,10,.35);transition:transform .16s ease,box-shadow .16s ease}
 .sc:hover,.sc:focus-within{transform:translateY(-3px);box-shadow:0 12px 24px rgba(6,14,10,.45)}
-.sc::before,.camp::before{content:"";position:absolute;left:50%;top:-29px;height:29px;border-left:1.5px solid rgba(240,230,200,.55)}
-.sc::after{content:"";position:absolute;left:calc(50% - 8px);top:-37px;width:16px;height:16px;border-radius:50%;background:#f5ecd0;border:3px solid #2f5a40;box-sizing:border-box;transition:transform .16s ease}
-.sc.has::after{background:#e9b043;border-color:#fbf7ea;box-shadow:0 0 0 4px rgba(233,176,67,.3)}
-.sc:hover::after{transform:scale(1.25)}
-.camp::after{content:"";position:absolute;left:calc(50% - 7px);top:-36px;width:14px;height:14px;background:#fbf7ea;border:3px solid #a53e26;box-sizing:border-box;transform:rotate(45deg)}
-.sc-img{display:block;width:calc(100% + 20px);max-width:none;margin:-10px -10px 4px;height:104px;object-fit:cover;border-radius:3px 3px 0 0;border-bottom:1px solid #d8cfb2}
+.sc::before,.camp::before{content:"";position:absolute;left:50%;top:-13px;height:12px;border-left:1.5px solid rgba(240,230,200,.4)}
+.pics{display:flex;gap:2px;margin:-10px -10px 4px;border-bottom:1px solid #d8cfb2}
+.pics img{display:block;width:calc(50% - 1px);height:112px;object-fit:cover}.pics img:first-child{border-radius:3px 0 0 0}.pics img:last-child{border-radius:0 3px 0 0}
 .sc-meal{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#a8651c}
-.sc-time{font-size:12.5px;color:#a8651c;display:flex;justify-content:space-between}.sc-time span{color:#8b917f}
-.sc-title{font-family:"IM Fell English",Georgia,serif;font-weight:400;font-size:18px;line-height:1.12;margin:0}
-.sc-drink{font-size:12px;color:#5a665c;line-height:1.25;border-top:1px dashed #d8cfb2;padding-top:5px;margin-top:2px}
+.sc-drink{font-size:12px;color:#5a665c;line-height:1.25}
+.sc .chip + .sc-drink,.sc .sc-meal + .sc-drink{border-top:1px dashed #d8cfb2;padding-top:5px;margin-top:2px}
+/* looping silhouettes: each animated part turns about the origin of its own group */
+.a-swing,.a-step,.a-gallop,.a-sway,.a-wave,.a-bob,.a-hop,.a-lunge,.a-rock,.a-flame,.a-flap,.a-glide,.a-flick,.a-pulse,.a-twinkle{animation:1s ease-in-out infinite}
+.a-rise,.a-burst{animation:1s ease-out infinite}.a-flow,.a-fall,.a-x{animation:1s linear infinite}.a-y{animation:1s ease-out infinite alternate}
+.a-swing{animation-name:kSwing}.a-step{animation-name:kStep}.a-gallop{animation-name:kGallop}.a-sway{animation-name:kSway}.a-wave{animation-name:kWave}.a-bob{animation-name:kBob}.a-hop{animation-name:kHop}.a-lunge{animation-name:kLunge}.a-rock{animation-name:kRock}.a-flame{animation-name:kFlame}.a-flap{animation-name:kFlap}.a-glide{animation-name:kGlide}.a-flick{animation-name:kFlick}.a-pulse,.a-twinkle{animation-name:kPulse}.a-rise{animation-name:kRise}.a-burst{animation-name:kBurst}.a-flow{animation-name:kFlow}.a-fall{animation-name:kFall}.a-x{animation-name:kX}.a-y{animation-name:kY}
+@keyframes kSwing{0%,100%{transform:rotate(-38deg)}50%{transform:rotate(28deg)}}
+@keyframes kStep{0%,100%{transform:rotate(-17deg)}50%{transform:rotate(17deg)}}
+@keyframes kGallop{0%,100%{transform:rotate(-36deg)}50%{transform:rotate(36deg)}}
+@keyframes kSway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+@keyframes kWave{0%,100%{transform:skewY(-9deg)}50%{transform:skewY(11deg) scaleX(.9)}}
+@keyframes kBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.6px)}}
+@keyframes kHop{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes kLunge{0%,100%{transform:translateX(0)}50%{transform:translateX(3.5px)}}
+@keyframes kRock{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg) translateY(1px)}}
+@keyframes kFlame{0%,100%{transform:scale(1,1)}50%{transform:scale(.82,1.22)}}
+@keyframes kFlap{0%,100%{transform:scaleY(1)}50%{transform:scaleY(-.55)}}
+@keyframes kGlide{0%,100%{transform:translate(-9px,0)}50%{transform:translate(9px,-3px)}}
+@keyframes kFlick{0%,100%{opacity:1}40%{opacity:.55}55%{opacity:.92}72%{opacity:.5}}
+@keyframes kPulse{0%,100%{opacity:.4}50%{opacity:1}}
+@keyframes kRise{0%{transform:translate(0,0) scale(.6);opacity:.85}100%{transform:translate(7px,-24px) scale(1.8);opacity:0}}
+@keyframes kBurst{0%{transform:scale(.05);opacity:0}12%{opacity:1}65%{transform:scale(1);opacity:1}100%{transform:scale(1.15);opacity:0}}
+@keyframes kFlow{to{stroke-dashoffset:-22}}
+@keyframes kFall{0%{transform:translate(0,-36px);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translate(9px,0);opacity:0}}
+@keyframes kX{to{transform:translateX(var(--dx))}}
+@keyframes kY{to{transform:translateY(var(--h))}}
+.pano .dio:not(.live) *{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){.pano *{animation:none!important}}
 .stage .chip{border-color:#2f5a40;background:#2f5a40;color:#fbf7ea;transition:background .12s ease,color .12s ease}
 .stage .chip:hover{background:#3b7052}
 .stage .chip.off{background:transparent;color:#5a665c;border:1px dashed #9aa08d}
 .stage .chip.off:hover{color:#1c2a22;border-color:#2f5a40;background:#eaf0e2}
-.camp{width:176px;background:#22342b;color:#f0e6c8;border-color:#3a5245}
+.camp{background:#22342b;color:#f0e6c8;border-color:#3a5245}
 .camp-k{font-family:"IM Fell English",Georgia,serif;font-size:20px;line-height:1.1}
 .camp-t{font-size:11.5px;color:#c9bf9d}
 .meter{height:8px;background:#14211b;border-radius:4px;overflow:hidden}.meter i{display:block;height:100%;background:#e9b043;border-radius:4px}.meter.bad i{background:#e06a4c}
@@ -154,7 +186,7 @@ aside{position:sticky;top:12px;display:grid;gap:14px}
 .mini-dots span{position:absolute;top:3px;font-size:10px;line-height:1;letter-spacing:.08em;color:#fbf7ea;background:rgba(20,33,27,.72);padding:2px 5px;border-radius:2px;font-family:"IBM Plex Mono",monospace}
 .mini-win{position:absolute;top:0;bottom:0;border:2px solid #fbf7ea;border-radius:4px;box-shadow:0 0 0 2000px rgba(10,16,13,.28);pointer-events:none}
 .tl-bar{background-image:repeating-linear-gradient(90deg,transparent 0 49px,var(--line) 49px 50px)}
-@media (prefers-reduced-motion:reduce){.sc,.sc::after,.stage .chip{transition:none}}
+@media (prefers-reduced-motion:reduce){.sc,.col::after,.stage .chip{transition:none}}
 .tl-film{display:grid;grid-template-rows:auto 1fr;gap:8px}
 .tl-fh{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ground);background:var(--ink-2);padding:3px 9px;position:sticky;left:0;white-space:nowrap}
 .tl-cols{display:flex;gap:0}
@@ -375,8 +407,9 @@ function renderTimeline(r){
   if (tlMode === 'eat'){
     $('tl-hint').textContent = 'The day as a road, dawn to night. Drag or use the arrows to travel; click a dish to add, switch or remove it.';
     const seen = new Set(), M = Object.fromEntries(D.meals.map(m => [m.id, m]));
-    const camp = (s, when, t) => `<div class="camp-wrap"><div class="camp" data-t="${t}"><div class="camp-k">${esc(s.label === 'The morning' ? 'Before play' : s.label)}</div><div class="camp-t mono">${when}</div><div class="meter${s.limit && r.t[s.id] > s.limit ? ' bad' : ''}"><i style="width:${Math.min(100, r.t[s.id] / (s.limit || 60) * 100).toFixed(0)}%"></i></div><div class="camp-n${s.limit && r.t[s.id] > s.limit ? ' bad' : ''}">${r.t[s.id]}${s.limit ? ' of ' + s.limit : ''} min of cooking</div></div></div>`;
-    h = '<div class="trk" id="trk"><svg class="pano" id="pano" aria-hidden="true"></svg>' + camp(S.am, '8:00 – 9:00 am', -30);
+    const camp = (s, when, t) => { const over = s.limit && r.t[s.id] > s.limit;
+      return `<div class="col camp-col" data-t="${t}"><div class="lane"><div class="lane-t mono"><b>${when}</b></div><h3 class="lane-s">${esc(s.label === 'The morning' ? 'Before play' : s.label)}</h3></div><div class="camp"><div class="meter${over ? ' bad' : ''}"><i style="width:${Math.min(100, r.t[s.id] / (s.limit || 60) * 100).toFixed(0)}%"></i></div><div class="camp-n${over ? ' bad' : ''}">${r.t[s.id]}${s.limit ? ' of ' + s.limit : ''} min of cooking</div></div></div>`; };
+    h = '<div class="trk" id="trk"><div class="pano" id="pano" aria-hidden="true"></div>' + camp(S.am, '8:00 – 9:00 am', -30);
     let lastMeal = null;
     FILMS.forEach(([title, clock, meals], fi) => {
       const [num, name] = title.split(' · ');
@@ -385,13 +418,13 @@ function renderTimeline(r){
         let dr = c.drink[ci]; const ids = dr === '@ent' ? ['ent', 'ent_s'] : c.dishes;
         if (dr === '@ent'){ const on = ids.map(by).filter(d => lv(d)); dr = on.length ? on.map(d => lv(d).serve).join('; ') : 'Water'; }
         const feat = c.meal !== lastMeal; lastMeal = c.meal;
-        const has = ids.some(id => lv(by(id))), [hh, mm] = c.clock.split(':').map(Number), t = (hh + (fi && hh < 12 ? 12 : 0)) * 60 + mm - 540;
-        h += `<article class="sc${ids.length ? '' : ' thin'}${has ? ' has' : ''}" data-t="${t}" data-meal="${c.meal}">`;
-        if (feat) h += `<img class="sc-img" src="img/${c.meal}-scene.jpg" alt="" loading="lazy" draggable="false"><div class="sc-meal">${M[c.meal].num ? 'Meal ' + esc(M[c.meal].num) + ' · ' : ''}${esc(M[c.meal].title)}</div>`;
-        h += `<div class="sc-time mono">${esc(c.clock)}<span>${esc(c.t)}</span></div><h3 class="sc-title">${esc(c.scene)}</h3>`;
-        for (const id of ids){ const d = by(id), L = lv(d), again = seen.has(id); seen.add(id); const m = L ? mins(L) : 0;
-          h += `<button type="button" class="chip${L ? '' : ' off'}${again ? ' again' : ''}" data-key="${i}:${id}" ${chipAttrs(d)}>${L ? '' : '+ '}${esc(d.name)}${again ? ' (again)' : ''}${L && !again ? `<small>${esc(L.label)} · ${m ? m + ' min' : 'no cooking'}</small>` : ''}</button>`; }
-        h += `<div class="sc-drink">${esc(dr)}</div></article>`;
+        const has = ids.some(id => lv(by(id))), [hh, mm] = c.clock.split(':').map(Number), t = (hh + (fi && hh < 12 ? 12 : 0)) * 60 + mm - 540, m = M[c.meal];
+        h += `<article class="col s${feat ? ' feat' : ids.length ? '' : ' thin'}${has ? ' has' : ''}" data-t="${t}" data-i="${i}" data-meal="${c.meal}">`;
+        h += `<div class="lane"><div class="lane-t mono"><b>${esc(c.clock)} ${fi || hh === 12 ? 'pm' : 'am'}</b><span>${esc(num)} · ${esc(c.t.replace('~', ''))}</span></div><h3 class="lane-s" title="${esc(c.scene)}">${esc(c.scene)}</h3></div><div class="sc">`;
+        if (feat) h += `<div class="pics"><img src="img/${c.meal}-scene.jpg" alt="${esc(m.title)}: the place" loading="lazy" draggable="false"><img src="img/${c.meal}-food.jpg" alt="${esc(m.title)}: the food" loading="lazy" draggable="false"></div><div class="sc-meal">${m.num ? 'Meal ' + esc(m.num) + ' · ' : ''}${esc(m.title)}</div>`;
+        for (const id of ids){ const d = by(id), L = lv(d), again = seen.has(id); seen.add(id); const mn = L ? mins(L) : 0;
+          h += `<button type="button" class="chip${L ? '' : ' off'}${again ? ' again' : ''}" data-key="${i}:${id}" ${chipAttrs(d)}>${L ? '' : '+ '}${esc(d.name)}${again ? ' (again)' : ''}${L && !again ? `<small>${esc(L.label)} · ${mn ? mn + ' min' : 'no cooking'}</small>` : ''}</button>`; }
+        h += `<div class="sc-drink">${esc(dr)}</div></div></article>`;
       });
       h += '</div></div>';
       if (fi < 2) h += camp(S[fi ? 'i2' : 'i1'], fi ? '4:57 – 5:42 pm' : '12:35 – 1:15 pm', fi ? 499 : 235);
@@ -424,58 +457,180 @@ function renderTimeline(r){
 }
 // sky colours through the day, by minutes after 9:00 am
 const SKY = [[-60,'#f2cf9a'],[0,'#f7e6bd'],[110,'#d3e8de'],[240,'#a9d3dc'],[380,'#f1d78f'],[470,'#e9945a'],[525,'#8c4f68'],[590,'#26324f'],[767,'#0d1525']];
-const T0 = -60, T1 = 767;
-let anchors = [], panoW = 0, panoHtml = '';
+const T0 = -60, T1 = 767, HP = 214, BASE = 190, INK = '#1b2c25', GOLD = '#f0b23e', FIRE = '#f08a3c', PALE = '#efe6c8';
+let anchors = [], panoKey = '', panoHtml = '';
 const lerpIn = (arr, v, a, b) => { if (v <= arr[0][a]) return arr[0][b]; for (let i = 1; i < arr.length; i++) if (v <= arr[i][a]){ const p = arr[i-1], q = arr[i]; return p[b] + (q[b] - p[b]) * (v - p[a]) / ((q[a] - p[a]) || 1); } return arr[arr.length-1][b]; };
 const xOf = t => lerpIn(anchors, t, 0, 1), tOf = x => lerpIn(anchors, x, 1, 0);
-function paintStage(){
-  const body = $('tl-body'), trk = $('trk'), W = trk.scrollWidth, bx = trk.getBoundingClientRect().left;
-  const cx = el => { const r = el.getBoundingClientRect(); return r.left - bx + r.width / 2; };
-  anchors = [[T0, 0]].concat([...trk.querySelectorAll('[data-t]')].map(el => [Number(el.dataset.t), cx(el)])).concat([[T1, W]]);
-  // landscape regions follow the meals
-  const first = {}; trk.querySelectorAll('.sc').forEach(el => { if (!(el.dataset.meal in first)) first[el.dataset.meal] = cx(el) - 110; });
-  const doom = [...trk.querySelectorAll('.sc')].find(el => el.dataset.t === '722'), xd = doom ? cx(doom) : W - 700;
-  const reg = [[0,'hill'],[first.m3,'peak'],[first.m4,'crag'],[first.m5,'wood'],[first.m6,'plain'],[first.m7,'tier'],[first.m8,'ash'],[xd + 330,'hill']];
-  const tri = u => Math.abs(((u % 2) + 2) % 2 - 1);
-  const F = {hill: x => 26 + 14 * Math.sin(x / 90) + 8 * Math.sin(x / 37 + 1), peak: x => 34 + 62 * tri(x / 85) + 9 * Math.sin(x / 21), crag: x => 24 + 30 * tri(x / 46) + 8 * Math.sin(x / 150),
-             wood: x => 24 + 13 * tri(x / 13) + 7 * Math.sin(x / 110), plain: x => 13 + 5 * Math.sin(x / 140), tier: x => 14 + 4 * Math.sin(x / 60), ash: x => 12 + 6 * tri(x / 31)};
-  const ht = (x, k) => { let i = reg.length - 1; while (i > 0 && x < reg[i][0]) i--; let v = F[reg[i][1]](x * k);
-    if (i + 1 < reg.length && reg[i+1][0] - x < 120){ const w = (reg[i+1][0] - x) / 120; v = v * w + F[reg[i+1][1]](x * k) * (1 - w); } return v; };
-  const ridge = (k, lift) => { let d = `M0 172`; for (let x = 0; x <= W; x += 8) d += ` L${x} ${(150 - ht(x + lift * 7, k) * (lift ? .8 : 1) - lift).toFixed(1)}`; return d + ` L${W} 172 Z`; };
-  if (W !== panoW){ panoW = W;
-    const stops = SKY.map(([t, c]) => `<stop offset="${(xOf(t) / W * 100).toFixed(2)}%" stop-color="${c}"/>`).join('');
-    let stars = ''; const xs = xOf(560); let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-    for (let i = 0; i < Math.round((W - xs) / 9); i++){ const x = xs + rnd() * (W - xs), y = 6 + rnd() * 96; stars += `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${(0.5 + rnd() * 0.9).toFixed(1)}" fill="#f6efd8" opacity="${(0.25 + 0.6 * Math.min(1, (x - xs) / 300) * rnd()).toFixed(2)}"/>`; }
-    const sx = xOf(150), mx = xOf(690), tc = (first.m7 + first.m8) / 2;   // sun, moon, the tiered city
-    let city = ''; for (let k = 0; k < 5; k++){ const w = 300 - k * 54, hgt = 16 + k * 15; city += `<rect x="${(tc - w / 2).toFixed(0)}" y="${150 - hgt}" width="${w}" height="${hgt}" fill="#e9e4d2" opacity="${0.5 + k * 0.08}"/>`; }
-    city += `<rect x="${(tc - 4).toFixed(0)}" y="44" width="8" height="34" fill="#e9e4d2" opacity=".9"/>`;
-    panoHtml = `<defs><linearGradient id="sky" x1="0" x2="1" y1="0" y2="0">${stops}</linearGradient><radialGradient id="glow"><stop offset="0" stop-color="#fff6d8" stop-opacity=".95"/><stop offset=".35" stop-color="#ffe9a8" stop-opacity=".55"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient><radialGradient id="fire"><stop offset="0" stop-color="#ff9a52" stop-opacity=".9"/><stop offset="1" stop-color="#e2532f" stop-opacity="0"/></radialGradient></defs>
-      <rect width="${W}" height="172" fill="url(#sky)"/>${stars}
-      <circle cx="${sx.toFixed(0)}" cy="46" r="62" fill="url(#glow)"/><circle cx="${sx.toFixed(0)}" cy="46" r="15" fill="#fff4cf"/>
-      <circle cx="${mx.toFixed(0)}" cy="40" r="13" fill="#f3ecd6"/><circle cx="${(mx + 6).toFixed(0)}" cy="36" r="12" fill="#18233c"/>
-      <path d="${ridge(0.83, 16)}" fill="#1c3b34" opacity=".34"/>${city}
-      <circle cx="${xd.toFixed(0)}" cy="34" r="70" fill="url(#fire)"/>
-      <path d="M${xd - 300} 150 L${xd - 34} 34 L${xd - 12} 44 L${xd + 10} 32 L${xd + 30} 40 L${xd + 290} 150 Z" fill="#231d22"/>
-      <path d="M${xd - 6} 44 l-10 30 l14 18 l-9 34" fill="none" stroke="#f0703c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="${ridge(1, 0)}" fill="#1b2c25"/>
-      <rect y="150" width="${W}" height="22" fill="#1b2c25"/><path d="M0 161 H${W}" stroke="#eadfb9" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1 9" opacity=".8"/>`;
+
+// Silhouette scenes, one per stop on the road. Each returns [half-width, svg], drawn with the ground at y = 0.
+const DIO = (() => {
+  const N = 'stroke="none"';
+  const an = (cls, dur, delay) => `class="${cls}" style="animation-duration:${dur}s;animation-delay:${-(delay || 0)}s"`;
+  const piv = (x, y, cls, dur, delay, inner) => `<g transform="translate(${x} ${y})"><g ${an(cls, dur, delay)}>${inner}</g></g>`;
+  const G = (x, y, inner, sx = 1, sy = sx) => `<g transform="translate(${x} ${y}) scale(${sx} ${sy})" stroke="${INK}" fill="${INK}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${inner}</g>`;
+  const K = inner => G(0, 0, inner);
+  const flagOn = (x, y, col, dur) => piv(x, y, 'a-wave', dur, 0, `<path d="M0 0 Q6 -2 12 2 L0 7Z" fill="${col}" ${N}/>`);
+  function man(x, o = {}){
+    const s = o.s || 1, tool = {
+      sword: '<path d="M5 -3 L13 -13" stroke-width="1.3"/>', spear: '<path d="M5 14 L5 -14" stroke-width="1.1"/>',
+      staff: `<path d="M5.5 14 L5.5 -9" stroke-width="1.3"/><circle cx="5.5" cy="-10.5" r="2" fill="#fff3c4" ${N} ${an('a-pulse', 2)}/>`,
+      mug: `<rect x="4" y="-7.5" width="3.6" height="4.6" ${N}/>`,
+      torch: `<path d="M5 -3 L8 -9" stroke-width="1.3"/><circle cx="8.6" cy="-11.5" r="2.6" fill="${FIRE}" ${N} ${an('a-flick', .4)}/>`}[o.arm] || '';
+    const arm = `<g transform="translate(0 -16)"><g ${o.swing ? an('a-swing', o.swing, o.delay) : ''}><path d="M0 0 L5 -3"/>${tool}</g></g>`;
+    const leg = dl => piv(0, -9, 'a-step', o.walk, (o.delay || 0) + dl, '<path d="M0 0 L0 9"/>');
+    const legs = o.sit ? '<path d="M0 -4 L6 -4 L7 0"/>' : o.walk ? leg(0) + leg(o.walk / 2) : '<path d="M0 -9 L-3 0 M0 -9 L3 0"/>';
+    const up = `<path d="M0 -9 L0 -17" stroke-width="4.2"/><circle cx="0" cy="-20.6" r="2.9" ${N}/>${o.cloak ? `<path d="M0 -25 L-6 -1 L5 -1 Z" ${N}/>` : ''}${arm}`;
+    let inner = legs + (o.sit ? `<g transform="translate(0 5)">${up}</g>` : up);
+    if (o.lean) inner = `<g transform="rotate(${o.lean})">${inner}</g>`;
+    if (o.move) inner = `<g ${an(o.move, o.dur || 1, o.delay)}>${inner}</g>`;
+    return G(x, o.y || 0, inner, (o.flip ? -1 : 1) * s, s);
   }
-  $('pano').setAttribute('width', W); $('pano').setAttribute('height', 172); $('pano').setAttribute('viewBox', `0 0 ${W} 172`); $('pano').innerHTML = panoHtml;
+  function rider(x, o = {}){
+    const s = o.s || 1, d = o.dur || .5, leg = (px, dl) => piv(px, -13, 'a-gallop', d, dl, '<path d="M0 0 L0 12" stroke-width="2.2"/>');
+    const tool = {spear: '<path d="M-3 -5 L17 -2" stroke-width="1.1"/>', sword: '<path d="M4 -2 L10 -13" stroke-width="1.2"/>', flag: '<path d="M4 2 L4 -21" stroke-width="1.1"/>' + flagOn(4, -21, o.col || '#3f7a55', .8)}[o.arm] || '';
+    return G(x, o.y || 0, `<g ${an('a-bob', d, o.delay)}>${leg(-7, 0)}${leg(-5, d * .25)}${leg(6, d * .5)}${leg(8, d * .75)}
+      <ellipse cx="0" cy="-15" rx="10" ry="4.6" ${N}/><path d="M6 -17 L13 -27 L17 -25 L11 -13 Z" ${N}/><path d="M12 -28 L20 -23 L19 -20.5 L12 -23 Z" ${N}/><path d="M-10 -16 q-6 2 -6 10" fill="none" stroke-width="2"/>
+      <path d="M0 -18 L1 -27" stroke-width="4"/><circle cx="1.4" cy="-30.4" r="2.7" ${N}/>${o.cloak ? `<path d="M2 -34 L-7 -17 L4 -17 Z" ${N}/>` : ''}<g transform="translate(1 -26)"><g ${o.swing ? an('a-swing', o.swing) : ''}><path d="M0 0 L5 -2"/>${tool}</g></g></g>`, (o.flip ? -1 : 1) * s, s);
+  }
+  function mumak(x, flip){
+    const leg = (px, dl) => piv(px, -24, 'a-step', 1.6, dl, '<path d="M0 0 L0 24" stroke-width="7"/>');
+    return G(x, 0, `${leg(-14, 0)}${leg(-6, .8)}${leg(10, .4)}${leg(17, 1.2)}<ellipse cx="0" cy="-32" rx="24" ry="13" ${N}/><circle cx="25" cy="-36" r="10" ${N}/><path d="M19 -45 q-11 2 -9 17 q9 -2 11 -10Z" ${N}/>
+      ${piv(32, -34, 'a-sway', 2, 0, '<path d="M0 0 q7 12 2 27" fill="none" stroke-width="4.5"/>')}<path d="M29 -29 q10 7 17 -3" fill="none" stroke="${PALE}" stroke-width="2"/>
+      <path d="M-13 -44 h24 v-15 h-4 v4 h-6 v-4 h-4 v4 h-6 v-4 h-4z" ${N}/><path d="M-24 -34 q-6 4 -5 14" fill="none" stroke-width="2"/>`, flip ? -1 : 1, 1);
+  }
+  const ent = x => G(x, 0, `<g ${an('a-sway', 3)}>${piv(-3, -16, 'a-step', 1.5, 0, '<path d="M0 0 L-1 16" stroke-width="4"/>')}${piv(3, -16, 'a-step', 1.5, .75, '<path d="M0 0 L1 16" stroke-width="4"/>')}<path d="M0 -16 L0 -40" stroke-width="7"/>${piv(0, -34, 'a-sway', 1.5, 0, '<path d="M0 0 L13 -6 L18 -2 M13 -6 L16 -13" fill="none" stroke-width="2.4"/>')}<path d="M0 -32 L-11 -24 L-14 -17" fill="none" stroke-width="2.4"/><circle cx="0" cy="-47" r="9" ${N}/><circle cx="-8" cy="-42" r="6" ${N}/><circle cx="8" cy="-43" r="6.5" ${N}/></g>`);
+  const creature = (x, y, s, flip) => G(x, y, `<g ${an('a-hop', .9)}><path d="M-7 -1 Q-6 -9 2 -9 Q6 -9 8 -5" fill="none" stroke-width="3.4"/><circle cx="9.5" cy="-7" r="3" ${N}/>${piv(-6, -3, 'a-step', .6, 0, '<path d="M0 0 L-2 3"/>')}${piv(5, -6, 'a-step', .6, .3, '<path d="M0 0 L5 6"/>')}</g>`, (flip ? -1 : 1) * s, s);
+  const spider = x => G(x, 0, `<g ${an('a-bob', .5)}><ellipse cx="-2" cy="-9" rx="8" ry="5.5" ${N}/><ellipse cx="8" cy="-8" rx="3.6" ry="3" ${N}/>${[0, 1, 2, 3].map(i => piv(-3 + i * 3, -9, 'a-sway', .5, i * .12, `<path d="M0 0 L${-10 + i * 6} -9 L${-16 + i * 10} 9" fill="none" stroke-width="1.3"/>`)).join('')}</g>`);
+  const eagle = (x, y, s, dl) => { const wing = piv(0, 0, 'a-flap', .7, dl, '<path d="M0 0 Q7 -9 17 -4 Q8 -3 0 2Z"/>');
+    return `<g transform="translate(${x} ${y}) scale(${s})" fill="${INK}"><g ${an('a-glide', 3, dl)}><ellipse rx="5" ry="1.8"/><path d="M4 -1.2 L8.5 0 L4 1.2Z"/>${wing}<g transform="scale(-1 1)">${wing}</g></g></g>`; };
+  const win = (x, y, w, h, dur, dl, col) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${col || GOLD}" ${an('a-flick', dur, dl)}/>`;
+  const smoke = (x, y) => [0, 1, 2].map(i => piv(x, y, 'a-rise', 3, i, '<circle r="2.6" fill="#e6ebe0" opacity=".75"/>')).join('');
+  const fire = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><circle cy="-5" r="18" fill="url(#gFire)" ${an('a-pulse', 1.1)}/>${piv(0, 0, 'a-flame', .45, 0, `<path d="M-4 0 Q-6 -7 0 -13 Q6 -7 4 0Z" fill="${FIRE}"/><path d="M-2 0 Q-3 -4 0 -8 Q3 -4 2 0Z" fill="#ffd66b"/>`)}${piv(1, -12, 'a-rise', 1.3, 0, '<circle r=".9" fill="#ffd66b"/>')}${piv(-2, -10, 'a-rise', 1.3, .6, '<circle r=".8" fill="#ffb34d"/>')}<path d="M-6 0 L6 -2 M-6 -2 L6 0" stroke="${INK}" stroke-width="2" stroke-linecap="round"/></g>`;
+  const fw = (x, y, col, dur, dl) => { let r = ''; for (let k = 0; k < 10; k++){ const c = Math.cos(k * Math.PI / 5), q = Math.sin(k * Math.PI / 5); r += `<path d="M${(4 * c).toFixed(1)} ${(4 * q).toFixed(1)} L${(13 * c).toFixed(1)} ${(13 * q).toFixed(1)}"/><circle cx="${(16.5 * c).toFixed(1)}" cy="${(16.5 * q).toFixed(1)}" r=".9" ${N}/>`; }
+    return piv(x, y, 'a-burst', dur, dl, `<g stroke="${col}" fill="${col}" stroke-width="1.4" stroke-linecap="round">${r}</g>`); };
+  const arc = (x, y, dx, h, dur, dl, inner) => `<g transform="translate(${x} ${y})"><g class="a-x" style="--dx:${dx}px;animation-duration:${dur}s;animation-delay:${-dl}s"><g class="a-y" style="--h:${-h}px;animation-duration:${dur / 2}s;animation-delay:${-dl}s">${inner}</g></g></g>`;
+  const flag = (x, y, hh, col, dur) => K(`<path d="M${x} ${y} L${x} ${y - hh}" stroke-width="1.2"/>`) + flagOn(x, y - hh, col, dur);
+  const water = (x1, x2, y) => { let d = `M${x1} ${y} q4 -2.4 8 0`; for (let x = x1 + 8; x < x2; x += 8) d += ' t8 0';
+    return `<rect x="${x1}" y="${y}" width="${x2 - x1 + 8}" height="12" fill="#5d8f96" opacity=".6"/><path d="${d}" fill="none" stroke="#d5e8e6" stroke-width="1.4" opacity=".8" stroke-dasharray="7 4" ${an('a-flow', 1.6)}/>`; };
+  const fall = (x, y1, y2) => `<path d="M${x} ${y1} L${x} ${y2}" fill="none" stroke="#eaf5f2" stroke-width="3.4" opacity=".85" stroke-dasharray="7 4" ${an('a-flow', 1)}/>`;
+  const tree = (x, h, r) => G(x, 0, `<path d="M0 0 L0 ${-h}" stroke-width="3"/><circle cx="0" cy="${-h - r * .5}" r="${r}" ${N}/><circle cx="${-r * .7}" cy="${-h + r * .2}" r="${r * .7}" ${N}/><circle cx="${r * .7}" cy="${-h + r * .1}" r="${r * .72}" ${N}/>`);
+  const lanternTree = x => G(x, 0, `<rect x="-3" y="-26" width="6" height="26" ${N}/><circle cx="0" cy="-40" r="15" ${N}/><circle cx="-13" cy="-31" r="10" ${N}/><circle cx="13" cy="-32" r="10.5" ${N}/>` + [-17, 0, 16].map((lx, i) => piv(lx, -21, 'a-sway', 1.6 + i * .3, i * .4, `<path d="M0 0 L0 5" stroke-width="1"/><circle cx="0" cy="7.5" r="2.5" fill="${GOLD}" ${N}/>`)).join(''));
+  const house = (x, w, h, dur) => G(x, 0, `<rect x="${-w / 2}" y="${-h}" width="${w}" height="${h}" ${N}/><path d="M${-w / 2 - 3} ${-h} L0 ${-h - w * .45} L${w / 2 + 3} ${-h}Z" ${N}/>${win(-3, -h + 5, 6, 6, dur, dur / 3)}`);
+  const inn = x => G(x, 0, `<rect x="-24" y="-20" width="48" height="20" ${N}/><path d="M-28 -20 L-18 -34 L18 -34 L28 -20Z" ${N}/><rect x="8" y="-42" width="5" height="10" ${N}/>${win(-18, -14, 6, 6, 2.1)}${win(-6, -14, 6, 6, 1.6, .5)}${win(8, -14, 6, 6, 2.7, 1)}<path d="M28 -23 L37 -23" stroke-width="1.4"/>${piv(35, -23, 'a-sway', 2, 0, `<path d="M0 0 L0 3" stroke-width="1"/><rect x="-4" y="3" width="8" height="7" ${N}/>`)}`) + smoke(x + 10.5, -43);
+  const boat = (x, dl) => G(x, 0, piv(0, -2, 'a-rock', 2.4, dl, `<path d="M-13 -3 Q0 4 13 -3 L15 -7 Q0 -1 -15 -7Z" ${N}/><path d="M14 -6 q5 -3 3 -11" fill="none" stroke-width="2"/><path d="M-5 -6 L-5 -9 M4 -6 L4 -9" stroke-width="3.4"/><circle cx="-5" cy="-12" r="2.4" ${N}/><circle cx="4" cy="-12" r="2.4" ${N}/>${piv(4, -8, 'a-swing', 1.6, dl, '<path d="M0 0 L5 9" stroke-width="1.2"/>')}`));
+  const ship = x => G(x, 0, piv(0, -3, 'a-rock', 3, 0, `<path d="M-22 -3 Q0 7 22 -3 L26 -10 Q0 -1 -24 -9Z" ${N}/><path d="M24 -8 q8 -4 5 -15" fill="none" stroke-width="2.4"/><path d="M0 -4 L0 -42" stroke-width="1.6"/><path d="M1.5 -40 Q18 -27 1.5 -12Z" fill="${PALE}" ${N}/>`));
+  const petals = x => [-12, -4, 6, 14, -20, 22].map((dx, i) => piv(x + dx, -14, 'a-fall', 2.6, i * .45, '<circle r="1.2" fill="#fbf7ea"/>')).join('');
+  const march = (xs, o) => xs.map((x, i) => man(x, Object.assign({delay: i * .13}, o))).join('');
+  const mugs = x => man(x, {arm: 'mug', swing: 1.4}) + man(x + 11, {flip: 1, arm: 'mug', swing: 1.1, delay: .5});
+  const duel = (x, a, b) => man(x, Object.assign({arm: 'sword', swing: .8, move: 'a-lunge', dur: .8}, a)) + man(x + 14, Object.assign({flip: 1, arm: 'sword', swing: 1, delay: .3}, b));
+  return [
+    () => [62, K(`<path d="M-46 0 Q-38 -30 0 -32 Q38 -30 46 0Z" ${N}/><rect x="17" y="-38" width="5" height="10" ${N}/><circle cx="-4" cy="-9" r="7.5" fill="#3f7a55" ${N}/><circle cx="-4" cy="-9" r="1.2" fill="${GOLD}" ${N}/><circle cx="17" cy="-12" r="4" fill="${GOLD}" ${N} ${an('a-flick', 2.6)}/>`) + smoke(19.5, -39) + tree(-44, 20, 8) + man(57, {s: .8, flip: 1, arm: 'mug', swing: 2})],
+    () => [58, lanternTree(-8) + man(26, {move: 'a-hop', dur: .6}) + man(38, {flip: 1, move: 'a-hop', dur: .6, delay: .3}) + fw(-34, -74, '#c8492f', 2, 0) + fw(24, -88, '#c9781a', 2.4, .9) + fw(58, -66, '#8a4f9e', 1.8, .5)],
+    () => [50, inn(-8) + mugs(36)],
+    () => [44, tree(-36, 30, 10) + fire(0, 0) + man(-15, {sit: 1}) + man(15, {sit: 1, flip: 1})],
+    () => [72, rider(-50, {dur: .5, cloak: 1}) + march([-8, 6, 20], {walk: .34, lean: 12, s: .85}) + K('<path d="M44 0 L44 -5 M40 -5 Q44 -11 48 -5Z M55 0 L55 -3.5 M52 -3.5 Q55 -8 58 -3.5Z"/>')],
+    () => [78, house(-54, 22, 20, 2.2) + house(-30, 18, 31, 1.7) + inn(6) + house(52, 20, 25, 2.9) + man(70, {walk: .7, s: .9, flip: 1})],
+    () => [46, march([-27, -14, -1], {walk: .55, s: .85}) + man(20, {walk: .7, s: 1.2, arm: 'staff'}) + arc(20, -27, -34, 14, 1.6, 0, '<circle r="2.1" fill="#c8492f"/>')],
+    () => [48, K(`<path d="M-44 0 L-24 -26 L24 -26 L44 0Z" ${N}/><rect x="-24" y="-40" width="5" height="14"/><rect x="-14" y="-33" width="5" height="7"/><rect x="19" y="-44" width="5" height="18"/>`) + man(-3, {y: -26, arm: 'torch', swing: .9}) + man(11, {y: -26, flip: 1, cloak: 1, arm: 'sword', swing: 1.1, move: 'a-lunge', dur: 1.1})],
+    () => [64, K(`<path d="M-58 0 L-54 -50 L-26 -56 L-20 0Z" ${N}/><path d="M-48 -50 L-48 -66 L-41 -78 L-34 -66 L-34 -52Z" ${N}/><path d="M-12 0 Q20 -28 52 0 L45 0 Q20 -19 -5 0Z" ${N}/>`) + win(-43, -64, 4, 7, 2.4) + fall(-16, -54, -1) + water(-20, 54, -1) + tree(60, 26, 8)],
+    () => [76, K(`<path d="M-56 0 L-44 -48 L-12 -62 L22 -52 L44 -30 L52 0Z" ${N}/>`) + [-24, 0, 24].map((x, i) => `<path d="M${x - 7} 0 L${x - 7} -15 Q${x} -26 ${x + 7} -15 L${x + 7} 0Z" fill="${i === 1 ? FIRE : '#0d1713'}" ${i === 1 ? an('a-pulse', 1.8) : ''}/>`).join('') + man(66, {flip: 1, arm: 'staff'})],
+    () => [56, tree(-46, 44, 9) + tree(46, 50, 10) + water(-34, 28, -2) + boat(-14, 0) + boat(14, 1.2)],
+    () => [46, K(`<rect x="-42" y="-26" width="6" height="26" ${N}/><rect x="-45" y="-30" width="12" height="4"/>`) + duel(-22) + duel(12, {swing: .9, dur: .9}, {s: 1.15})],
+    () => [44, K(`<path d="M-40 0 L-30 -40 L-20 -30 L-9 -54 L4 -28 L15 -44 L28 -20 L40 0Z" ${N}/>`) + man(-21, {y: -30, s: .7, move: 'a-bob', dur: 1}) + creature(15, -44, .8)],
+    () => [50, man(-22, {arm: 'sword', swing: 2.4}) + man(-9, {s: .9}) + K('<path d="M-6 -13 L17 -6" stroke-width="1" fill="none"/><path d="M36 0 L41 -22 L46 -10 L50 0Z" stroke="none"/>') + creature(24, 0, 1)],
+    () => [72, march([-36, -24, -12, 0, 12], {s: 1.1, walk: .6, arm: 'spear'}) + rider(54, {flip: 1, arm: 'spear', dur: .5})],
+    () => [42, tree(-30, 34, 11) + ent(0) + march([20, 28], {s: .6, walk: .5})],
+    () => [58, rider(-32, {arm: 'flag', dur: .5}) + rider(0, {dur: .5, delay: .15}) + rider(32, {arm: 'spear', dur: .5, delay: .3})],
+    () => [68, fire(-44, 0, .8) + K(`<path d="M-49 -13 h10 v5 q-5 4 -10 0Z" ${N}/>`) + man(-58, {sit: 1}) + mumak(14)],
+    () => [52, K(`<path d="M-46 0 L-42 -46 L-12 -52 L-6 0Z" ${N}/>`) + fall(-3, -50, -1) + water(-6, 40, -1) + arc(10, -2, 18, 15, 1.8, 0, '<path d="M-3 0 Q0 -2.6 3 0 Q0 2.6 -3 0Z M3 0 L5.5 -2 L5.5 2Z" fill="#e3ece6"/>') + creature(42, 0, .9, 1)],
+    () => [58, K(`<path d="M-9 0 L-6 -70 L-10 -86 L-3 -77 L0 -88 L3 -77 L10 -86 L6 -70 L9 0Z" ${N}/><rect x="22" y="-13" width="28" height="13" ${N}/>`) + win(-1.5, -58, 3, 6, 2.2) + water(-54, 46, -1) + man(30, {y: -13, sit: 1, s: .8}) + man(42, {y: -13, sit: 1, flip: 1, s: .8, arm: 'mug', swing: 1.6}) + smoke(33, -34)],
+    () => [60, rider(-36, {dur: .9}) + rider(-6, {dur: .9, delay: .3, arm: 'flag'}) + tree(30, 36, 11) + tree(48, 28, 9)],
+    () => [58, K(`<path d="M-54 0 Q-32 -24 0 -26 Q32 -24 54 0Z" ${N}/><rect x="-20" y="-40" width="40" height="16" ${N}/><path d="M-25 -40 L0 -60 L25 -40Z" ${N}/><path d="M-4 -58 L0 -66 L4 -58" fill="none"/>`) + win(-3.5, -37, 7, 11, 2.5) + flag(-32, -20, 22, '#3f7a55', 1.1) + flag(32, -20, 22, '#3f7a55', 1.3) + man(-43, {y: -12, s: .75, arm: 'mug', swing: 1.2}) + man(44, {y: -12, s: .75, flip: 1, arm: 'mug', swing: 1, delay: .4})],
+    () => [66, K(`<path d="M-34 0 L-28 -18 L-18 -18 L-16 -32 L-7 -32 L-5 -46 L6 -46 L9 -62 L24 -64 L30 0Z" ${N}/><rect x="12" y="-84" width="9" height="22" ${N}/><path d="M10 -85 l2 -5 l2 5 l2.5 -5 l2.5 5 l2 -5 l2 5" fill="none" stroke-width="1.6"/>`) + win(15, -78, 3, 5, 1.4, 0, '#9fe0b0') + man(-23, {y: -18, s: .6, move: 'a-bob', dur: 1}) + man(-12, {y: -32, s: .6, move: 'a-bob', dur: 1, delay: .4}) + creature(1, -46, .7) + spider(52)],
+    () => [70, arc(-70, -18, 150, 46, 2.4, 0, `<circle r="2.8" fill="${INK}"/>`) + arc(-70, -18, 130, 38, 2.4, 1.2, `<circle r="2.6" fill="${FIRE}"/>`) + rider(-30, {dur: .5, arm: 'spear'}) + rider(0, {dur: .5, delay: .2, arm: 'flag', col: '#efe6c8'}) + rider(30, {dur: .5, delay: .35, arm: 'sword', swing: .9})],
+    () => [48, K(`<rect x="-22" y="-60" width="15" height="60" ${N}/><path d="M-24 -60 v-6 h4 v4 h3.5 v-4 h4 v4 h3.5 v-4 h4 v6Z" ${N}/>`) + win(-17, -48, 5, 7, 1.2, 0, '#e2532f') + duel(6, {s: .85}, {s: 1.15})],
+    () => [64, mumak(-8) + rider(46, {flip: 1, dur: .5, arm: 'spear'})],
+    () => [46, march([-8, 4], {s: .7, walk: .9, lean: 8}) + eagle(34, -70, 1, 0) + eagle(-44, -86, .8, 1.2)],
+    () => [54, K(`<path d="M-32 0 L-32 -6 L-22 -6 L-22 -12 L22 -12 L22 -6 L32 -6 L32 0Z" ${N}/>`) + man(0, {y: -12}) + `<path d="M-3 -47.5 L-3 -51 L-1.5 -49.4 L0 -51.6 L1.5 -49.4 L3 -51 L3 -47.5Z" fill="${GOLD}"/>` + flag(-20, -12, 28, PALE, 1.2) + flag(20, -12, 28, PALE, 1.4) + [-48, -40, 40, 48].map((x, i) => man(x, {s: .7, flip: x > 0, move: 'a-bob', dur: 1, delay: i * .2})).join('') + petals(0)],
+    () => [50, inn(-8) + mugs(36)],
+    () => [52, lanternTree(-14) + man(18, {move: 'a-hop', dur: .7}) + man(29, {flip: 1, move: 'a-hop', dur: .7, delay: .35}) + petals(24)],
+    () => [60, K(`<rect x="-58" y="-9" width="30" height="9" ${N}/>`) + man(-49, {y: -9, s: .7, swing: 1.2}) + man(-40, {y: -9, s: .7, swing: 1.5, delay: .5}) + water(-28, 52, -1) + ship(16) + eagle(46, -60, .4, 0) + eagle(30, -74, .35, .8)],
+  ];
+})();
+
+function paintStage(){
+  const body = $('tl-body'), trk = $('trk'), W = trk.scrollWidth, vw = body.clientWidth, bx = trk.getBoundingClientRect().left;
+  const cx = el => { const r = el.getBoundingClientRect(); return r.left - bx + r.width / 2; };
+  const cols = [...trk.querySelectorAll('.col')], scenes = cols.filter(el => el.dataset.meal);
+  anchors = [[T0, 0]].concat(cols.map(el => [Number(el.dataset.t), cx(el)])).concat([[T1, W]]);
+  if (panoKey !== W + ':' + vw){ panoKey = W + ':' + vw;
+    // landscape regions follow the meals
+    const first = {}; scenes.forEach(el => { if (!(el.dataset.meal in first)) first[el.dataset.meal] = cx(el) - el.offsetWidth / 2 - 7; });
+    const doom = scenes.find(el => el.dataset.t === '722'), xd = doom ? cx(doom) : W - 700, tc = (first.m7 + first.m8) / 2;
+    const reg = [[0,'hill'],[first.m3,'peak'],[first.m4,'crag'],[first.m5,'wood'],[first.m6,'plain'],[first.m7,'tier'],[first.m8,'ash'],[xd + 330,'hill']];
+    const tri = u => Math.abs(((u % 2) + 2) % 2 - 1);
+    const F = {hill: x => 26 + 14 * Math.sin(x / 90) + 8 * Math.sin(x / 37 + 1), peak: x => 34 + 62 * tri(x / 85) + 9 * Math.sin(x / 21), crag: x => 24 + 30 * tri(x / 46) + 8 * Math.sin(x / 150),
+               wood: x => 24 + 13 * tri(x / 13) + 7 * Math.sin(x / 110), plain: x => 13 + 5 * Math.sin(x / 140), tier: x => 14 + 4 * Math.sin(x / 60), ash: x => 12 + 6 * tri(x / 31)};
+    const ht = (X, ph) => { let i = reg.length - 1; while (i > 0 && X < reg[i][0]) i--; let v = F[reg[i][1]](ph);
+      if (i + 1 < reg.length && reg[i+1][0] - X < 120){ const w = (reg[i+1][0] - X) / 120; v = v * w + F[reg[i+1][1]](ph) * (1 - w); } return v; };
+    // a layer that moves at p times the scroll speed; put() gives the layer position that lines up with track position X when X is centred
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, P = calm ? {sky: 1, far: 1, mid: 1} : {sky: .5, far: .58, mid: .78};
+    const put = (X, p) => X * p + vw / 2 * (1 - p), back = (lx, p) => (lx - vw / 2 * (1 - p)) / p, LW = p => Math.ceil(W * p + vw * (1 - p)) + 2;
+    const layer = (p, inner) => { const w = LW(p); return `<svg class="ly" data-p="${p}" width="${w}" height="${HP}" viewBox="0 0 ${w} ${HP}">${inner}</svg>`; };
+    const ridge = (p, k, lift, amp) => { const w = LW(p); let d = `M0 ${HP}`; for (let lx = 0; lx <= w + 8; lx += 8) d += ` L${lx} ${(BASE - lift - amp * ht(back(lx, p), lx * k + lift * 7)).toFixed(1)}`; return d + ` L${w + 8} ${HP} Z`; };
+    const nearY = X => BASE - 10 - .42 * ht(X, X);
+    let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    // sky
+    const stops = SKY.map(([t, c]) => `<stop offset="${(xOf(t) / W * 100).toFixed(2)}%" stop-color="${c}"/>`).join('');
+    let stars = ''; const xs = xOf(560);
+    for (let i = 0; i < Math.round((W - xs) / 9); i++){ const x = xs + rnd() * (W - xs), y = 6 + rnd() * 110, o = (0.25 + 0.6 * Math.min(1, (x - xs) / 300) * rnd()).toFixed(2);
+      stars += i % 5 ? `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${(0.5 + rnd() * 0.9).toFixed(1)}" fill="#f6efd8" opacity="${o}"/>` : `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="1.3" fill="#fffbe8" class="a-twinkle" style="animation-duration:${(1.4 + rnd() * 1.6).toFixed(1)}s;animation-delay:${(-rnd() * 2).toFixed(1)}s"/>`; }
+    let html = `<svg class="ly" data-p="1" width="${W}" height="${HP}" viewBox="0 0 ${W} ${HP}"><defs><linearGradient id="sky" x1="0" x2="1" y1="0" y2="0">${stops}</linearGradient><linearGradient id="haze" x1="0" x2="0" y1="0" y2="1"><stop offset=".3" stop-color="#fff3d6" stop-opacity="0"/><stop offset="1" stop-color="#fff3d6" stop-opacity=".34"/></linearGradient><linearGradient id="moonlit" x1="0" x2="0" y1="0" y2="1"><stop offset=".25" stop-color="#a9bbe0" stop-opacity="0"/><stop offset="1" stop-color="#b9c8e6" stop-opacity=".62"/></linearGradient><linearGradient id="dusk" gradientUnits="userSpaceOnUse" x1="${xOf(500).toFixed(0)}" x2="${xOf(600).toFixed(0)}" y1="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient><mask id="night"><rect width="${W}" height="${HP}" fill="url(#dusk)"/></mask></defs><rect width="${W}" height="${HP}" fill="url(#sky)"/><g class="dio live">${stars}</g><rect width="${W}" height="${HP}" fill="url(#haze)"/><rect width="${W}" height="${HP}" fill="url(#moonlit)" mask="url(#night)"/></svg>`;
+    // sun, moon and clouds
+    const sx = put(xOf(150), P.sky), mx = put(xOf(690), P.sky); let clouds = '';
+    for (let lx = 60; lx < LW(P.sky); lx += 190 + rnd() * 220){ const y = 22 + rnd() * 62, t = tOf(back(lx, P.sky)), o = t > 560 ? .1 : t > 440 ? .32 : .62, k = .7 + rnd() * .7;
+      clouds += `<g transform="translate(${lx.toFixed(0)} ${y.toFixed(0)}) scale(${k.toFixed(2)})" fill="#fff" opacity="${o}"><ellipse rx="30" ry="7"/><ellipse cx="14" cy="-6" rx="17" ry="8"/><ellipse cx="-13" cy="-4" rx="14" ry="6"/></g>`; }
+    html += layer(P.sky, `<defs><radialGradient id="glow"><stop offset="0" stop-color="#fff6d8" stop-opacity=".95"/><stop offset=".35" stop-color="#ffe9a8" stop-opacity=".55"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient></defs>
+      <circle cx="${sx.toFixed(0)}" cy="46" r="62" fill="url(#glow)"/><circle cx="${sx.toFixed(0)}" cy="46" r="15" fill="#fff4cf"/><circle cx="${mx.toFixed(0)}" cy="40" r="13" fill="#f3ecd6"/><circle cx="${(mx + 6).toFixed(0)}" cy="36" r="12" fill="#18233c"/>${clouds}`);
+    html += layer(P.far, `<path d="${ridge(P.far, 0.83, 30, 1.05)}" fill="#1c3b34" opacity=".3"/>`);
+    // middle distance: the tiered city and the mountain of fire
+    const cxm = put(tc, P.mid), vx = put(xd, P.mid); let city = '';
+    for (let k = 0; k < 5; k++){ const w = 300 - k * 54, hgt = 18 + k * 16; city += `<rect x="${(cxm - w / 2).toFixed(0)}" y="${178 - hgt}" width="${w}" height="${hgt}" fill="#d9d5c5" opacity="${0.5 + k * 0.09}"/>`; }
+    for (let k = 0; k < 16; k++) city += `<rect x="${(cxm - 120 + rnd() * 240).toFixed(0)}" y="${(118 + rnd() * 50).toFixed(0)}" width="2" height="3" fill="${GOLD}" class="a-flick" style="animation-duration:${(1.2 + rnd() * 1.8).toFixed(1)}s"/>`;
+    city += `<rect x="${(cxm - 4).toFixed(0)}" y="62" width="8" height="34" fill="#d9d5c5" opacity=".92"/><g transform="translate(${cxm.toFixed(0)} 62)"><g class="a-flame" style="animation-duration:.5s"><path d="M-4 0 Q-6 -8 0 -15 Q6 -8 4 0Z" fill="${FIRE}"/></g></g>`;
+    let embers = ''; for (let k = 0; k < 7; k++) embers += `<g transform="translate(${(vx - 14 + rnd() * 28).toFixed(0)} ${(44 - rnd() * 6).toFixed(0)})"><g class="a-rise" style="animation-duration:${(1.4 + rnd() * 1.4).toFixed(1)}s;animation-delay:${(-rnd() * 2).toFixed(1)}s"><circle r="1.5" fill="#ffb04a"/></g></g>`;
+    html += layer(P.mid, `<defs><radialGradient id="lava"><stop offset="0" stop-color="#ff9a52" stop-opacity=".95"/><stop offset="1" stop-color="#e2532f" stop-opacity="0"/></radialGradient><linearGradient id="cone" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#7a3b33"/><stop offset="1" stop-color="#4b3141"/></linearGradient></defs>
+      <path d="${ridge(P.mid, 1.3, 14, .8)}" fill="#1d3a32" opacity=".6"/><g class="dio" data-x="${tc.toFixed(0)}" data-far="1">${city}</g>
+      <g class="dio" data-x="${xd.toFixed(0)}" data-far="1"><circle cx="${vx.toFixed(0)}" cy="42" r="76" fill="url(#lava)" class="a-pulse" style="animation-duration:2.4s"/>
+      <path d="M${vx - 260} ${HP} L${vx - 34} 44 L${vx - 12} 54 L${vx + 10} 42 L${vx + 30} 50 L${vx + 250} ${HP} Z" fill="url(#cone)"/>
+      <path d="M${vx - 6} 54 l-10 30 l14 18 l-9 34 l12 26" fill="none" stroke="#ffc15e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="a-pulse" style="animation-duration:1.6s"/>${embers}</g>`);
+    // the near ground, with a looping scene at every stop
+    let d = `M0 ${HP}`; for (let x = 0; x <= W; x += 8) d += ` L${x} ${nearY(x).toFixed(1)}`; d += ` L${W} ${HP} Z`;
+    let dios = ''; scenes.forEach(el => { const make = DIO[Number(el.dataset.i)]; if (!make) return; const [w, art] = make(), X = cx(el), Z = 1.3; let gy = HP; for (let x = X - w * Z; x <= X + w * Z; x += 8) gy = Math.min(gy, nearY(x));
+      dios += `<g class="dio" data-x="${X.toFixed(0)}" transform="translate(${X.toFixed(0)} ${gy.toFixed(1)}) scale(${Z})"><path d="M${-w - 6} 0 H${w + 6} L${w + 30} 60 H${-w - 30}Z" fill="${INK}"/>${art}</g>`; });
+    html += `<svg class="ly" data-p="1" width="${W}" height="${HP}" viewBox="0 0 ${W} ${HP}"><defs><radialGradient id="gFire"><stop offset="0" stop-color="#ffb04a" stop-opacity=".8"/><stop offset="1" stop-color="#ffb04a" stop-opacity="0"/></radialGradient></defs><path d="${d}" fill="${INK}"/>${dios}<rect y="${BASE}" width="${W}" height="${HP - BASE}" fill="${INK}"/><path d="M0 202 H${W}" stroke="#eadfb9" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1 9" opacity=".8"/></svg>`;
+    panoHtml = html;
+  }
+  const pano = $('pano'); pano.style.width = W + 'px'; pano.innerHTML = panoHtml;
   // true-scale minimap
   const pct = t => ((t - T0) / (T1 - T0) * 100).toFixed(2) + '%';
   $('mini-sky').style.background = `linear-gradient(90deg,${SKY.map(([t, c]) => c + ' ' + pct(t)).join(',')})`;
   let dots = `<b style="left:${pct(215)};width:${(40 / (T1 - T0) * 100).toFixed(2)}%"></b><b style="left:${pct(477)};width:${(45 / (T1 - T0) * 100).toFixed(2)}%"></b><span style="left:${pct(4)}">I</span><span style="left:${pct(259)}">II</span><span style="left:${pct(526)}">III</span>`;
-  trk.querySelectorAll('.sc').forEach(el => { dots += `<i class="${el.classList.contains('has') ? 'has' : ''}" style="left:${pct(Number(el.dataset.t))}"></i>`; });
-  $('mini-dots').innerHTML = dots; placeWindow();
+  scenes.forEach(el => { dots += `<i class="${el.classList.contains('has') ? 'has' : ''}" style="left:${pct(Number(el.dataset.t))}"></i>`; });
+  $('mini-dots').innerHTML = dots; placeWindow(); parallax();
 }
+// slide the distant layers against the scroll, and run only the scenes that are in view
+function parallax(){ const body = $('tl-body'), pano = $('pano'); if (!pano) return; const s = body.scrollLeft, vw = body.clientWidth;
+  pano.querySelectorAll('.ly').forEach(l => { const p = Number(l.dataset.p); if (p !== 1) l.style.transform = `translate3d(${(s * (1 - p)).toFixed(1)}px,0,0)`; });
+  pano.querySelectorAll('.dio[data-x]').forEach(g => { const x = Number(g.dataset.x), m = g.dataset.far ? vw : 240; g.classList.toggle('live', x > s - m && x < s + vw + m); }); }
 function placeWindow(){ const body = $('tl-body'), w = $('mini-win'); if (!anchors.length || $('tl-mini').hidden) return;
   const a = (tOf(body.scrollLeft) - T0) / (T1 - T0), b = (tOf(body.scrollLeft + body.clientWidth) - T0) / (T1 - T0);
   w.style.left = (a * 100).toFixed(2) + '%'; w.style.width = Math.max(1.5, (b - a) * 100).toFixed(2) + '%'; }
 function wireStage(){
   const body = $('tl-body'), mini = $('tl-mini'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const go = (left, smooth) => body.scrollTo({left, behavior: smooth && !calm ? 'smooth' : 'auto'});
-  let raf = 0; body.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; placeWindow(); }); }, {passive: true});
-  addEventListener('resize', placeWindow);
+  let raf = 0; body.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; placeWindow(); parallax(); }); }, {passive: true});
+  let rz = 0; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if ($('trk')) paintStage(); }, 120); });
   $('tl-prev').onclick = () => go(body.scrollLeft - body.clientWidth * 0.8, true);
   $('tl-next').onclick = () => go(body.scrollLeft + body.clientWidth * 0.8, true);
   body.addEventListener('keydown', e => { if (e.target !== body) return; if (e.key === 'ArrowRight'){ go(body.scrollLeft + 240, true); e.preventDefault(); } if (e.key === 'ArrowLeft'){ go(body.scrollLeft - 240, true); e.preventDefault(); } });
